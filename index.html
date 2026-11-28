@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GigLedger - Gig Worker Tax Tracker for DoorDash, Uber & Instacart | iOS & Android</title>
-    <meta name="description" content="GigLedger is the all-in-one app for gig workers to track earnings, GPS mileage, expenses, and tax deductions. 14-day free trial on the App Store and Google Play. Built for DoorDash, Uber, Instacart, Lyft, and Grubhub drivers. Schedule C preview, quarterly reminders, and 100% private local storage.">
+    <meta name="description" content="GigLedger is the all-in-one app for gig workers to track earnings, GPS mileage, expenses, and tax deductions. 14-day free trial on the App Store and Google Play. Built for DoorDash, Uber, Instacart, Lyft, and Grubhub drivers. Schedule C preview, quarterly reminders, and private storage on your own device.">
     <meta name="keywords" content="gig worker tax app, DoorDash tax tracker, Uber mileage tracker, gig economy tax deductions, self-employment tax calculator, Schedule C app, mileage tracker app, 1099 tax app, delivery driver expenses, quarterly tax reminders, gig income tracker, freelancer tax app 2026">
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="Yhk9MZICaZrwzolSXDN7UlumwmgoUrOlPcOBJv0D-eQ" />
@@ -16,7 +16,8 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#0a0e1a">
+    <meta name="theme-color" content="#f3f6f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1312" media="(prefers-color-scheme: dark)">
 
     <!-- iOS App Store Smart Banner -->
     <meta name="apple-itunes-app" content="app-id=6759967979">
@@ -49,7 +50,7 @@
             "priceCurrency": "USD",
             "description": "14-day free trial, then $8.99/month or $69.99/year"
         },
-        "description": "Track gig earnings, GPS mileage, expenses, and tax deductions. Built for DoorDash, Uber, Instacart, Lyft, and Grubhub drivers. Schedule C preview, quarterly reminders, and 100% private local storage.",
+        "description": "Track gig earnings, GPS mileage, expenses, and tax deductions. Built for DoorDash, Uber, Instacart, Lyft, and Grubhub drivers. Schedule C preview, quarterly reminders, and private storage on your own device.",
         "screenshot": "https://gigledger.org/images/og-banner.png",
         "url": "https://gigledger.org",
         "author": {
@@ -79,7 +80,7 @@
                 "name": "Is GigLedger free?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "No — GigLedger has no permanently free version or free tier. Every feature is free for 7 days (no card required); after the trial it's $8.99/month or $69.99/year. The App Store's 'Free' label only means free to download."
+                    "text": "No — GigLedger has no permanently free version or free tier. Every feature is free for 14 days (no card required); after the trial it's $8.99/month or $69.99/year. The App Store's 'Free' label only means free to download."
                 }
             },
             {
@@ -200,1760 +201,584 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="/images/dashboard-new.png">
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="/images/v2/dashboard-light.webp" media="(prefers-color-scheme: light)">
+    <link rel="preload" as="image" href="/images/v2/dashboard-dark.webp" media="(prefers-color-scheme: dark)">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+        /* GigLedger site, refresh 2026-11-28. One bold element: the road-sign panel (hero + final call).
+           Type: Overpass (open-source, drawn from US highway lettering). Colors follow the app icon. */
         :root {
-            --bg-deep: #0a0e1a;
-            --bg-card: #111827;
-            --bg-card-hover: #1a2332;
-            --teal: #0D7377;
-            --teal-light: #14b8a6;
-            --amber: #F59E0B;
-            --green: #10B981;
-            --red: #EF4444;
-            --blue: #3b82f6;
-            --purple: #8b5cf6;
-            --text-primary: #f0f2f5;
-            --text-secondary: #94a3b8;
-            --border: rgba(255, 255, 255, 0.06);
-            --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
+            --paper: #f3f6f5;          /* concrete */
+            --surface: #ffffff;
+            --surface-2: #e8eeec;
+            --ink: #102020;            /* asphalt */
+            --muted: #4e5f5d;
+            --line: #d5dfdc;
+            --teal: #0d7377;           /* app icon */
+            --teal-deep: #095a5d;
+            --teal-ink: #0a6266;       /* links/text on paper */
+            --teal-tint: #e1f0ef;
+            --lane: #f2c230;           /* lane-marking yellow */
+            --lane-ink: #1c1600;
+            --asphalt: #1b2726;
+            --sign-ink: #ffffff;
+            --shadow-phone: 0 32px 60px -24px rgba(16, 32, 32, 0.45);
+            --radius: 14px;
+            color-scheme: light;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --paper: #0b1312;
+                --surface: #121e1d;
+                --surface-2: #182625;
+                --ink: #e6efed;
+                --muted: #9fb2af;
+                --line: #243534;
+                --teal: #0d7377;
+                --teal-deep: #0b6265;
+                --teal-ink: #5cc8c1;
+                --teal-tint: #12302f;
+                --asphalt: #172322;
+                --shadow-phone: 0 32px 60px -24px rgba(0, 0, 0, 0.7);
+                color-scheme: dark;
+            }
         }
 
-        html { scroll-behavior: smooth; }
-
-        a:focus-visible, button:focus-visible, input:focus-visible {
-            outline: 2px solid var(--teal-light);
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        .num {
-            font-family: var(--mono);
-            font-variant-numeric: tabular-nums;
-            letter-spacing: -0.02em;
-        }
-
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-deep);
-            color: var(--text-primary);
+            font-family: 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 1.0625rem;
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
         }
+        img { max-width: 100%; display: block; }
+        a { color: var(--teal-ink); text-underline-offset: 3px; }
+        a:hover { text-decoration-thickness: 2px; }
+        :focus-visible { outline: 3px solid var(--lane); outline-offset: 3px; border-radius: 6px; }
+        .skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 8px; z-index: 200; }
+        .skip:focus { left: 16px; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 700px) { .wrap { padding: 0 28px; } }
+        .num { font-variant-numeric: tabular-nums; }
 
-        /* ── Navigation ── */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 100;
-            padding: 1rem 2rem;
-            transition: all 0.3s ease;
-        }
-        nav.scrolled {
-            background: rgba(10, 14, 26, 0.85);
-            backdrop-filter: saturate(180%) blur(20px);
-            -webkit-backdrop-filter: saturate(180%) blur(20px);
-            border-bottom: 1px solid var(--border);
-        }
-        .nav-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .nav-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-        .nav-logo-icon {
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--teal), var(--teal-light));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
-        .nav-logo span {
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--text-primary);
-        }
-        .nav-links { display: flex; align-items: center; gap: 2rem; }
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        .nav-links a:hover { color: var(--text-primary); }
-        .nav-cta {
-            background: var(--teal) !important;
-            color: white !important;
-            padding: 0.5rem 1.25rem;
-            border-radius: 8px;
-            font-weight: 600 !important;
-            transition: all 0.3s !important;
-        }
-        .nav-cta:hover { background: var(--teal-light) !important; transform: translateY(-1px); }
-        .mobile-toggle {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-        }
-        .mobile-toggle span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: var(--text-primary);
-            margin: 5px 0;
-            transition: 0.3s;
-        }
+        h1, h2, h3 { line-height: 1.1; letter-spacing: -0.015em; }
+        h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); font-weight: 800; max-width: 22ch; }
+        h3 { font-size: 1.2rem; font-weight: 700; }
+        .lede { color: var(--muted); font-size: 1.125rem; max-width: 60ch; margin-top: 14px; }
+        section { padding: 88px 0; }
+        @media (max-width: 699px) { section { padding: 64px 0; } }
 
-        /* ── Hero ── */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 8rem 2rem 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -20%;
-            width: 80%;
-            height: 100%;
-            background: radial-gradient(ellipse, rgba(13, 115, 119, 0.15) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -30%;
-            right: -20%;
-            width: 60%;
-            height: 80%;
-            background: radial-gradient(ellipse, rgba(245, 158, 11, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .hero-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Promo code banner (GIGSAVE20, no end date on iPhone) */
-        .promo-banner {
-            max-width: 640px;
-            margin: 28px auto 0;
-            background: linear-gradient(135deg, rgba(245,158,11,.10), rgba(16,185,129,.10));
-            border: 1px solid rgba(245,158,11,.35);
-            border-radius: 16px;
-            padding: 18px 22px;
-            text-align: center;
-        }
-        .promo-banner .promo-label {
-            font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
-            color: var(--amber); font-weight: 700;
-        }
-        .promo-code-row {
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            margin: 10px 0 6px; flex-wrap: wrap;
-        }
-        .promo-code {
-            font-family: "SF Mono", ui-monospace, Menlo, monospace;
-            font-size: 1.5rem; font-weight: 800; letter-spacing: .12em;
-            color: var(--green);
-            background: rgba(16,185,129,.10);
-            border: 1px dashed rgba(16,185,129,.5);
-            border-radius: 10px; padding: 6px 18px;
-        }
-        .promo-copy-btn {
-            border: 1px solid rgba(255,255,255,.2); background: transparent; color: inherit;
-            border-radius: 8px; padding: 8px 14px; font-size: .85rem; cursor: pointer;
-        }
-        .promo-copy-btn:hover { border-color: var(--teal-light); color: var(--teal-light); }
-        .promo-details { font-size: .9rem; opacity: .85; line-height: 1.6; }
-        .promo-details a { color: var(--teal-light); }
-        .promo-expiry { font-size: .78rem; opacity: .6; margin-top: 6px; }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(13, 115, 119, 0.12);
-            border: 1px solid rgba(13, 115, 119, 0.25);
-            border-radius: 50px;
-            padding: 6px 16px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--teal-light);
-            margin-bottom: 1.5rem;
-        }
-        .hero-badge::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--green);
-            border-radius: 50%;
-        }
-        .hero h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .hero h1 em {
-            font-style: normal;
-            background: linear-gradient(135deg, var(--teal-light), var(--green));
-            -webkit-background-clip: text;
-            background-clip: text;
-        }
-        .hero-subtitle {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            line-height: 1.7;
-            max-width: 480px;
-        }
-        .hero-ctas {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, var(--teal), var(--teal-light));
-            color: white;
-            padding: 14px 28px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(13, 115, 119, 0.3); }
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border);
-            color: var(--text-primary);
-            padding: 14px 28px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-        .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
-        /* Ledger receipt — the signature element */
-        .ledger-receipt {
-            max-width: 440px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 1.25rem 1.5rem 1rem;
-            position: relative;
-        }
-        .ledger-receipt::before, .ledger-receipt::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: repeating-linear-gradient(90deg, var(--teal-light) 0 6px, transparent 6px 12px);
-            opacity: 0.35;
-        }
-        .ledger-receipt::before { top: -5px; }
-        .ledger-receipt::after { bottom: -5px; }
-        .ledger-eyebrow {
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--teal-light);
-            margin-bottom: 0.75rem;
-        }
-        .ledger-row {
-            display: flex;
-            align-items: baseline;
-            gap: 0.6rem;
-            padding: 0.3rem 0;
-            font-family: var(--mono);
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            font-variant-numeric: tabular-nums;
-        }
-        .ledger-row .dots {
-            flex: 1;
-            border-bottom: 2px dotted rgba(148, 163, 184, 0.35);
-            transform: translateY(-3px);
-        }
-        .ledger-row .ledger-amount { color: var(--text-primary); }
-        .ledger-row.ledger-total {
-            margin-top: 0.35rem;
-            padding-top: 0.65rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-        .ledger-row.ledger-total .ledger-amount {
-            color: var(--green);
-            font-size: 1.15rem;
-        }
-        .ledger-footnote {
-            margin-top: 0.6rem;
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-        }
-
-        /* Phone mockup */
-        .hero-visual {
-            display: flex;
-            justify-content: center;
-            position: relative;
-        }
-        .phone-mockup {
-            width: 280px;
-            border-radius: 40px;
-            overflow: hidden;
-            border: 4px solid #3a4158;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5), 0 0 90px rgba(20, 184, 166, 0.22);
-            position: relative;
-            background: #000;
-        }
-        .phone-mockup img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: opacity 0.6s ease;
-        }
-        .phone-mockup-secondary {
-            position: absolute;
-            right: -60px;
-            top: 60px;
-            width: 240px;
-            border-radius: 36px;
-            overflow: hidden;
-            border: 3px solid #3a4158;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-            background: #000;
-            transform: rotate(3deg);
-        }
-        .phone-mockup-secondary img { width: 100%; height: auto; display: block; }
-
-        /* ── Features ── */
-        .features {
-            padding: 6rem 2rem;
-            position: relative;
-        }
-        .section-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--teal-light);
-            margin-bottom: 1rem;
-        }
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-        .section-subtitle {
-            font-size: 1.05rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin-bottom: 3rem;
-        }
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-        }
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-        }
-        .feature-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(13, 115, 119, 0.3);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-        }
-        .feature-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.25rem;
-            font-size: 1.5rem;
-        }
-        .feature-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        .feature-card p {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-        .feature-icon svg { width: 24px; height: 24px; }
-
-        .feature-checklist {
-            margin-top: 2.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.75rem 2rem;
-        }
-        .feature-checklist h3 {
-            font-family: var(--mono);
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-        }
-        .feature-checklist ul {
-            list-style: none;
-            columns: 3;
-            column-gap: 2.5rem;
-        }
-        .feature-checklist li {
-            display: flex;
-            align-items: baseline;
-            gap: 8px;
-            padding: 5px 0;
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            break-inside: avoid;
-        }
-        .feature-checklist li::before {
-            content: '✓';
-            color: var(--green);
-            font-size: 0.75rem;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        /* ── Showcase ── */
-        .showcase {
-            padding: 5rem 2rem;
-        }
-        .showcase-row {
-            max-width: 1200px;
-            margin: 0 auto 6rem;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-        .showcase-row.reversed { direction: rtl; }
-        .showcase-row.reversed > * { direction: ltr; }
-        .showcase-text h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-        }
-        .showcase-text p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-        .showcase-list { list-style: none; }
-        .showcase-list li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 0;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-        .showcase-list li::before {
-            content: '✓';
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 22px;
-            height: 22px;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green);
-            border-radius: 50%;
-            font-size: 0.7rem;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-        .showcase-phones {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-        .showcase-phone {
-            width: 220px;
-            border-radius: 32px;
-            overflow: hidden;
-            border: 3px solid #3a4158;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-            background: #000;
-        }
-        .showcase-phone:nth-child(2) { transform: translateY(30px); }
-        .showcase-phone img { width: 100%; height: auto; display: block; }
-
-        /* ── Gallery ── */
-        .gallery {
-            padding: 5rem 0;
-            overflow: hidden;
-        }
-        .gallery .section-inner {
-            padding: 0 2rem;
-            margin-bottom: 2rem;
-        }
-        .gallery-track {
-            display: flex;
-            gap: 1.5rem;
-            animation: scroll-gallery 40s linear infinite;
-            width: max-content;
-        }
-        .gallery-track:hover { animation-play-state: paused; }
-        .gallery-item {
-            width: 236px;
-            flex-shrink: 0;
-            border-radius: 34px;
-            overflow: hidden;
-            padding: 8px;
-            background: #15151f;
-            box-shadow:
-                0 24px 48px -12px rgba(0, 0, 0, 0.5),
-                inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
-            transition: transform 0.3s;
-        }
-        .gallery-item:hover { transform: translateY(-6px); }
-        .gallery-item img { width: 100%; height: auto; display: block; border-radius: 26px; }
-        @keyframes scroll-gallery {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .gallery-track { animation: none; overflow-x: auto; width: auto; }
-        }
-
-        /* ── CTA ── */
-        .cta-section {
-            padding: 6rem 2rem;
-            text-align: center;
-            position: relative;
-        }
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 600px;
-            height: 400px;
-            background: radial-gradient(ellipse, rgba(13, 115, 119, 0.12) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .cta-section h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.75rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            position: relative;
-        }
-        .cta-section p {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-            max-width: 500px;
-            margin: 0 auto 2rem;
-            position: relative;
-        }
-        .cta-section .btn-primary { position: relative; }
-
-        /* ── Footer ── */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 3.5rem 2rem 2rem;
-        }
-        .footer-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr 1fr 1fr;
-            gap: 2.5rem;
-            margin-bottom: 2.5rem;
-        }
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 0.75rem;
-        }
-        .footer-brand span { font-weight: 600; font-size: 0.95rem; }
-        .footer-tagline {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.6;
-            max-width: 26ch;
-        }
-        .footer-col h4 {
-            font-family: var(--mono);
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            color: var(--text-secondary);
-            margin-bottom: 0.9rem;
-        }
-        .footer-col ul { list-style: none; }
-        .footer-col li { padding: 4px 0; }
-        .footer-col a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s;
-        }
-        .footer-col a:hover { color: var(--text-primary); }
-        .footer-bottom {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border);
-        }
-        .footer-copy {
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
-
-        /* ── Why Section ── */
-        .why-section { padding: 6rem 2rem; }
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-        .why-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .why-card:hover {
-            border-color: rgba(13, 115, 119, 0.3);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-        }
-        .why-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-        .why-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
-        .why-icon { margin-bottom: 1rem; }
-
-        /* Featured guide banner */
-        .guide-featured {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(13, 115, 119, 0.08));
-            border: 1px solid rgba(245, 158, 11, 0.25);
-            border-radius: 16px;
-            padding: 1.5rem 2rem;
-            margin-bottom: 1.5rem;
-            text-decoration: none;
-            color: inherit;
-            transition: border-color 0.3s, transform 0.3s;
-        }
-        .guide-featured:hover { border-color: rgba(245, 158, 11, 0.5); transform: translateY(-2px); }
-        .guide-featured-pill {
-            font-family: var(--mono);
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--amber);
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            padding: 0.35rem 0.7rem;
-            border-radius: 999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .guide-featured h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.25rem; }
-        .guide-featured p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.55; }
-        .guide-featured-arrow { color: var(--amber); font-size: 0.85rem; font-weight: 600; white-space: nowrap; margin-left: auto; flex-shrink: 0; }
-        @media (max-width: 768px) {
-            .guide-featured { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
-            .guide-featured-arrow { margin-left: 0; }
-        }
-
-        /* ── More Apps ── */
-        .app-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 2rem 1.5rem 1.75rem;
-            text-align: center;
-            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.65rem;
-            text-decoration: none;
-            color: inherit;
-            position: relative;
-            overflow: hidden;
-        }
-        /* Subtle brand tint that brightens on hover, drawn from --card-accent */
-        .app-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(60% 80% at 50% 0%, var(--card-accent, transparent) 0%, transparent 60%);
-            opacity: 0.06;
-            pointer-events: none;
-            transition: opacity .35s ease;
-        }
-        .app-card:hover {
-            border-color: rgba(255, 255, 255, 0.18);
-            transform: translateY(-5px);
-            box-shadow: 0 16px 46px rgba(0, 0, 0, 0.3);
-        }
-        .app-card:hover::before { opacity: 0.14; }
-        .app-card:hover .app-card-icon { transform: scale(1.05); box-shadow: 0 10px 24px -8px var(--card-accent, rgba(78, 205, 196, 0.5)); }
-        .app-card-icon {
-            width: 72px;
-            height: 72px;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            margin-bottom: 0.25rem;
-            transition: transform .35s ease, box-shadow .35s ease;
-        }
-        .app-card-icon svg { width: 34px; height: 34px; }
-        .app-card h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-        .app-card-tagline {
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.12em;
-            margin-top: -0.15rem;
-            opacity: 0.95;
-        }
-        .app-card p {
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            line-height: 1.6;
-            flex-grow: 1;
-            max-width: 30ch;
-            margin: 0.35rem 0 0.5rem;
-        }
-        .app-card-actions {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.4rem;
-            margin-top: auto;
-            padding-top: 0.6rem;
-            width: 100%;
-        }
-        .app-store-link {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--card-accent, var(--teal-light));
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.45rem 0.85rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            text-decoration: none;
-            transition: background .25s ease, border-color .25s ease;
-        }
-        .app-store-link:hover {
-            background: rgba(255, 255, 255, 0.07);
-            border-color: rgba(255, 255, 255, 0.18);
-        }
-        .app-store-link svg { width: 13px; height: 13px; }
-        .app-site-link {
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            text-decoration: none;
-            letter-spacing: 0.04em;
-            transition: color .2s ease;
-        }
-        .app-site-link:hover { color: var(--card-accent, var(--teal-light)); text-decoration: underline; }
-
-        /* ── Trust Bar ── */
-        .trust-bar {
-            padding: 3rem 2rem;
-            background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-        .trust-items {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-        }
-        .trust-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-        .trust-item svg { width: 20px; height: 20px; color: var(--green); flex-shrink: 0; }
-
-        /* ── FAQ ── */
-        .faq-section { padding: 6rem 2rem; }
-        .faq-list {
-            max-width: 760px;
-            margin: 3rem auto 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-        }
-        .faq-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            transition: border-color 0.3s;
-        }
-        .faq-item:hover { border-color: rgba(13, 115, 119, 0.3); }
-        .faq-question {
-            width: 100%;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            padding: 1.25rem 1.5rem;
-            font-size: 1rem;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            text-align: left;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-        }
-        .faq-question svg { width: 18px; height: 18px; flex-shrink: 0; color: var(--text-secondary); transition: transform 0.3s; }
-        .faq-item.active .faq-question svg { transform: rotate(180deg); }
-        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-        .faq-answer-inner {
-            padding: 0 1.5rem 1.25rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-        .faq-item.active .faq-answer { max-height: 300px; }
-
-        .waitlist-privacy {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 0.75rem;
-        }
-
-        /* ── How It Works ── */
-        .how-it-works {
-            padding: 6rem 2rem;
-            position: relative;
-        }
-        .how-it-works::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border), transparent);
-        }
-        .steps-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
-            position: relative;
-        }
-        .steps-row::before {
-            content: '';
-            position: absolute;
-            top: 48px;
-            left: 15%;
-            right: 15%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--teal), var(--amber), var(--green));
-            opacity: 0.3;
-            z-index: 0;
-        }
-        .step-card {
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-        .step-number {
-            width: 96px;
-            height: 96px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 2.5rem;
-            position: relative;
-        }
-        .step-number::after {
-            content: '';
-            position: absolute;
-            inset: -4px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            background: linear-gradient(135deg, rgba(13,115,119,0.3), rgba(245,158,11,0.3)) border-box;
-            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-        }
-        .step-label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--teal-light);
-            margin-bottom: 0.5rem;
-        }
-        .step-card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-        .step-card p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            max-width: 280px;
-            margin: 0 auto;
-        }
-
-        /* ── Social Proof / Stats ── */
-        .social-proof {
-            padding: 5rem 2rem;
-            position: relative;
-        }
-        .social-proof::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 400px;
-            background: radial-gradient(ellipse, rgba(13, 115, 119, 0.06) 0%, transparent 70%);
-            pointer-events: none;
-        }
-        .proof-header {
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        .proof-stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            max-width: 1200px;
-            margin: 0 auto 3rem;
-            position: relative;
-        }
-        .proof-stat-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .proof-stat-card:hover {
-            border-color: rgba(13, 115, 119, 0.3);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-        }
-        .proof-stat-value {
-            font-family: var(--mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 2rem;
-            font-weight: 600;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.5rem;
-        }
-        .proof-stat-label {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.5;
-        }
-        .proof-platforms {
-            max-width: 900px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        .proof-platforms-label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text-secondary);
-            margin-bottom: 1.25rem;
-        }
-        .platform-logos {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-        .platform-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 0.6rem 1.2rem;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            transition: all 0.3s;
-        }
-        .platform-logo:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.06);
-        }
-        .platform-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* ── Comparison Table ── */
-        .comparison-section {
-            padding: 6rem 2rem;
-            position: relative;
-        }
-        .comparison-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--border), transparent);
-        }
-        .comparison-table-wrap {
-            max-width: 1000px;
-            margin: 3rem auto 0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            border-radius: 16px;
-            border: 1px solid var(--border);
-            background: var(--bg-card);
-        }
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-        .comparison-table thead th {
-            padding: 1.25rem 1rem;
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-secondary);
-            border-bottom: 1px solid var(--border);
-            text-align: center;
-            white-space: nowrap;
-        }
-        .comparison-table thead th:first-child {
-            text-align: left;
-            padding-left: 1.5rem;
-        }
-        .comparison-table thead th.highlight-col {
-            color: var(--teal-light);
-            position: relative;
-        }
-        .comparison-table thead th.highlight-col::after {
-            content: 'BEST VALUE';
-            position: absolute;
-            top: -1px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, var(--teal), var(--teal-light));
-            color: white;
-            font-size: 0.6rem;
-            font-weight: 800;
-            padding: 3px 10px;
-            border-radius: 0 0 8px 8px;
-            letter-spacing: 1px;
-        }
-        .comparison-table tbody td {
-            padding: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-            text-align: center;
-            color: var(--text-secondary);
-        }
-        .comparison-table tbody td:first-child {
-            text-align: left;
-            padding-left: 1.5rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            white-space: nowrap;
-        }
-        .comparison-table tbody tr:last-child td {
-            border-bottom: none;
-        }
-        .comparison-table tbody tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        .comparison-table .highlight-col {
-            background: rgba(13, 115, 119, 0.06);
-        }
-        .table-check {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green);
-            border-radius: 50%;
-            font-size: 0.7rem;
-            font-weight: 700;
-        }
-        .table-x {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 24px;
-            height: 24px;
-            background: rgba(239, 68, 68, 0.1);
-            color: var(--red);
-            border-radius: 50%;
-            font-size: 0.7rem;
-            font-weight: 700;
-        }
-        .table-partial {
-            color: var(--amber);
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .table-price {
-            font-weight: 700;
-        }
-        .table-price-highlight {
-            font-weight: 800;
-            color: var(--teal-light);
-        }
-        .comparison-footnote {
-            text-align: center;
-            margin-top: 1.25rem;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-
-        /* ── Fade-in animations ── */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .fade-up { opacity: 1; transform: none; transition: none; }
-            .feature-card, .why-card, .app-card, .proof-stat-card, .gallery-item,
-            .btn-primary, .btn-secondary, .nav-cta, .platform-logo { transition: none; }
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 1024px) {
-            .hero-inner { grid-template-columns: 1fr; text-align: center; }
-            .hero-subtitle { margin-left: auto; margin-right: auto; }
-            .hero-ctas { justify-content: center; }
-            .ledger-receipt { margin: 0 auto; text-align: left; }
-            .hero-visual { margin-top: 3rem; }
-            .phone-mockup-secondary { right: -30px; }
-            .features-grid { grid-template-columns: repeat(2, 1fr); }
-            .feature-checklist ul { columns: 2; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .showcase-row, .showcase-row.reversed { grid-template-columns: 1fr; text-align: center; direction: ltr; }
-            .showcase-phones { justify-content: center; }
-            .steps-row { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-            .proof-stats { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
+        /* ---------- Nav ---------- */
+        #navbar { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+        #navbar.scrolled { border-bottom-color: var(--line); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; }
+        .nav-logo img { width: 34px; height: 34px; border-radius: 9px; }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.97rem; }
+        .nav-links a:hover { color: var(--teal-ink); }
+        .nav-links a.nav-cta { background: var(--teal); color: #fff; padding: 9px 16px; border-radius: 10px; }
+        .nav-links a.nav-cta:hover { background: var(--teal-deep); color: #fff; }
+        .mobile-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; border-radius: 10px; }
+        .mobile-toggle span { display: block; width: 22px; height: 2px; background: currentColor; margin: 5px auto; border-radius: 2px; transition: transform .2s, opacity .2s; }
+        @media (max-width: 799px) {
             .mobile-toggle { display: block; }
-            nav.menu-open .nav-links {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: rgba(10, 14, 26, 0.95);
-                backdrop-filter: blur(20px);
-                padding: 1rem 2rem 1.5rem;
-                border-bottom: 1px solid var(--border);
-            }
-            .hero { padding-top: 7rem; }
-            .hero h1 { font-size: 2.5rem; }
-            .features-grid { grid-template-columns: 1fr; }
-            .section-title { font-size: 2rem; }
-            .phone-mockup { width: 240px; }
-            .phone-mockup-secondary { width: 200px; right: -20px; top: 40px; }
-            .showcase-phone { width: 170px; }
-            .cta-section h2 { font-size: 2rem; }
-            .footer-bottom { flex-direction: column; text-align: center; }
-            .why-grid { grid-template-columns: 1fr; }
-            .trust-items { gap: 1.5rem; justify-content: flex-start; }
-            .steps-row { grid-template-columns: 1fr; gap: 2.5rem; }
-            .steps-row::before { display: none; }
-            .proof-stats { grid-template-columns: repeat(2, 1fr); }
-            .proof-stat-value { font-size: 1.75rem; }
-            .platform-logos { gap: 1rem; }
-            .comparison-table { font-size: 0.8rem; }
-            .comparison-table thead th { padding: 1rem 0.5rem; font-size: 0.7rem; }
-            .comparison-table tbody td { padding: 0.75rem 0.5rem; }
-            .comparison-table tbody td:first-child { padding-left: 0.75rem; font-size: 0.8rem; }
+            .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 16px 16px; }
+            #navbar.menu-open .nav-links { display: flex; }
+            .nav-links a { padding: 14px 4px; border-bottom: 1px solid var(--line); }
+            .nav-links a.nav-cta { margin-top: 12px; text-align: center; border-bottom: 0; }
+            #navbar.menu-open .mobile-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+            #navbar.menu-open .mobile-toggle span:nth-child(2) { opacity: 0; }
+            #navbar.menu-open .mobile-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
         }
-        @media (max-width: 480px) {
-            .hero h1 { font-size: 2rem; }
-            .hero-ctas { flex-direction: column; }
-            .ledger-receipt { padding: 1.1rem 1.1rem 0.9rem; }
-            .ledger-row { font-size: 0.72rem; }
-            .phone-mockup { width: 220px; }
-            .phone-mockup-secondary { display: none; }
-            .proof-stats { grid-template-columns: 1fr 1fr; gap: 1rem; }
-            .proof-stat-card { padding: 1.25rem 1rem; }
-            .proof-stat-value { font-size: 1.5rem; }
-            .platform-logo { padding: 0.5rem 0.8rem; font-size: 0.8rem; }
-            .feature-checklist ul { columns: 1; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .step-number { width: 72px; height: 72px; font-size: 2rem; }
-            .comparison-table-wrap { margin: 2rem -1rem 0; border-radius: 12px; }
-            .comparison-table thead th.highlight-col::after { font-size: 0.5rem; padding: 2px 6px; }
+
+        /* ---------- Store buttons ---------- */
+        .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+        .store { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 20px 8px 16px; border-radius: 12px; text-decoration: none; background: #0b0f0f; color: #fff; border: 1px solid #0b0f0f; line-height: 1.15; transition: transform .15s; }
+        .store:hover { transform: translateY(-1px); }
+        .store svg { width: 26px; height: 26px; flex: none; }
+        .store small { display: block; font-size: 0.72rem; opacity: 0.85; font-weight: 500; }
+        .store strong { display: block; font-size: 1.08rem; font-weight: 700; }
+        @media (prefers-color-scheme: dark) { .store { background: #fff; color: #0b0f0f; border-color: #fff; } }
+        .trial-note { margin-top: 14px; color: var(--muted); font-size: 0.95rem; }
+
+        /* ---------- Hero ---------- */
+        .hero { padding: 48px 0 72px; }
+        .hero-grid { display: grid; gap: 48px; align-items: center; }
+        @media (min-width: 940px) { .hero-grid { grid-template-columns: 1.05fr 1fr; grid-template-areas: "text visual" "promo visual"; column-gap: 40px; row-gap: 28px; align-items: start; } .hero-content { grid-area: text; align-self: end; } .hero-visual { grid-area: visual; align-self: center; } .hero .promo { grid-area: promo; margin-top: 0; } .hero { padding: 72px 0 96px; } }
+        .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.6rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.0; max-width: 13ch; }
+        .hero .lede { font-size: 1.2rem; margin: 22px 0 30px; color: var(--muted); }
+        .hero-visual { position: relative; display: flex; justify-content: center; padding-bottom: 8px; }
+        .hero-visual .phone { width: min(300px, 74vw); transform: rotate(-2deg); }
+        .hero-visual .sign { position: absolute; right: max(-12px, calc(50% - 350px)); bottom: -36px; width: min(392px, 92vw); }
+        @media (max-width: 939px) { .hero-visual { flex-direction: column; align-items: center; } .hero-visual .sign { position: relative; right: auto; bottom: auto; margin-top: -60px; } }
+
+        /* Phone frame */
+        .phone { border-radius: 46px; padding: 10px; background: #0d1312; box-shadow: var(--shadow-phone), inset 0 0 0 1.5px #2b3836; }
+        .phone img { border-radius: 37px; width: 100%; height: auto; }
+
+        /* ---------- The road sign (the one bold element) ---------- */
+        .sign {
+            background: var(--teal); color: var(--sign-ink);
+            border-radius: 20px; padding: 22px 24px 20px;
+            box-shadow: inset 0 0 0 5px var(--teal), inset 0 0 0 8px #fff, 0 22px 40px -18px rgba(9, 50, 52, 0.6);
         }
+        .sign-title { font-weight: 800; font-size: 1.12rem; letter-spacing: -0.005em; margin: 2px 4px 12px; }
+        .sign-row { display: flex; align-items: baseline; gap: 8px; margin: 0 4px; font-size: 0.95rem; }
+        .sign-row > span:first-child { white-space: nowrap; }
+        @media (max-width: 380px) { .sign-row { font-size: 0.86rem; } }
+        .sign-row + .sign-row { margin-top: 6px; }
+        .sign-row .leader { flex: 1; border-bottom: 2px dotted rgba(255,255,255,0.45); transform: translateY(-4px); min-width: 12px; }
+        .sign-row .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .sign-total { margin-top: 12px; padding-top: 12px; border-top: 2px solid rgba(255,255,255,0.9); font-size: 1.05rem; }
+        .sign-total .amt { font-size: 2rem; font-weight: 900; letter-spacing: -0.02em; }
+        .sign-note { margin: 12px 4px 0; font-size: 0.82rem; opacity: 0.9; }
+
+        /* ---------- Road band (platforms) ---------- */
+        .road { background: var(--asphalt); color: #e9f1ef; position: relative; padding: 30px 0 34px; overflow: hidden; }
+        .road::after { content: ""; position: absolute; left: 0; right: 0; bottom: 12px; height: 4px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.75) 0 46px, transparent 46px 86px); }
+        .road-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+        .road-label { font-weight: 700; color: #fff; margin-right: 6px; }
+        .road ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+        .road li { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #d6e2df; }
+        .road li i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+        /* ---------- Promo ---------- */
+        .promo { margin-top: 28px; border: 2px dashed var(--teal); border-radius: var(--radius); padding: 16px 18px; background: var(--surface); max-width: 560px; }
+        .promo-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+        .promo-label { font-weight: 800; }
+        .promo-code { font-weight: 900; letter-spacing: 0.06em; background: var(--lane); color: var(--lane-ink); padding: 3px 10px; border-radius: 7px; }
+        .promo-copy-btn { font: inherit; font-size: 0.88rem; font-weight: 700; border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 5px 12px; cursor: pointer; }
+        .promo-copy-btn:hover { border-color: var(--teal); }
+        .promo-details { margin-top: 8px; font-size: 0.92rem; color: var(--muted); }
+        .promo-expiry { margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+
+        /* ---------- How it works: mile markers ---------- */
+        .miles { list-style: none; display: grid; gap: 34px; margin-top: 48px; position: relative; }
+        @media (min-width: 860px) {
+            .miles { grid-template-columns: repeat(3, 1fr); gap: 40px; }
+            .miles::before { content: ""; position: absolute; top: 38px; left: 8%; right: 8%; height: 0; border-top: 3px dashed var(--line); z-index: 0; }
+        }
+        .miles li { position: relative; z-index: 1; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; align-content: start; }
+        @media (min-width: 860px) { .miles li { grid-template-columns: 1fr; } }
+        .marker { width: 54px; height: 76px; border-radius: 8px; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 1.8rem; box-shadow: inset 0 0 0 3px var(--teal), inset 0 0 0 5px #fff; }
+        .miles h3 { margin-bottom: 6px; font-size: 1.3rem; }
+        .miles p { color: var(--muted); }
+
+        /* ---------- Showcase rows ---------- */
+        .show { background: var(--surface); }
+        .show-row { display: grid; gap: 40px; align-items: center; }
+        .show-row + .show-row { margin-top: 110px; }
+        @media (min-width: 900px) { .show-row { grid-template-columns: 1fr 1.1fr; gap: 64px; } .show-row.flip .show-text { order: 2; } }
+        .show-text h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); }
+        .show-text p { color: var(--muted); margin-top: 14px; max-width: 52ch; }
+        .ticks { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+        .ticks li { padding-left: 30px; position: relative; }
+        .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 16px; height: 9px; border-left: 3px solid var(--teal-ink); border-bottom: 3px solid var(--teal-ink); transform: rotate(-45deg); }
+        .pair { display: flex; justify-content: center; gap: 22px; }
+        .pair .phone { width: min(260px, 44vw); }
+        .pair .phone:nth-child(2) { margin-top: 56px; }
+        @media (max-width: 520px) { .pair { gap: 12px; } .pair .phone { border-radius: 30px; padding: 6px; } .pair .phone img { border-radius: 25px; } }
+
+        /* ---------- What's new ---------- */
+        .new-grid { display: grid; gap: 22px; margin-top: 40px; }
+        @media (min-width: 860px) { .new-grid { grid-template-columns: repeat(3, 1fr); } }
+        .new-item { background: var(--surface); border-radius: var(--radius); padding: 24px; border: 1px solid var(--line); }
+        .tag { display: inline-block; background: var(--lane); color: var(--lane-ink); font-weight: 800; font-size: 0.8rem; padding: 2px 9px; border-radius: 6px; margin-bottom: 12px; }
+        .new-item p { color: var(--muted); margin-top: 8px; font-size: 0.98rem; }
+
+        /* ---------- Feature groups ---------- */
+        .groups { display: grid; gap: 44px; margin-top: 52px; }
+        @media (min-width: 900px) { .groups { grid-template-columns: repeat(3, 1fr); gap: 40px; } }
+        .group h3 { font-size: 1.35rem; padding-bottom: 12px; border-bottom: 3px solid var(--teal); margin-bottom: 4px; }
+        .group dl div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+        .group dt { font-weight: 700; }
+        .group dd { color: var(--muted); font-size: 0.97rem; margin-top: 4px; }
+        .box { margin-top: 56px; background: var(--surface); border-radius: var(--radius); padding: 28px; border: 1px solid var(--line); }
+        .box h3 { margin-bottom: 14px; }
+        .box ul { list-style: none; columns: 1; column-gap: 40px; }
+        @media (min-width: 700px) { .box ul { columns: 2; } }
+        @media (min-width: 1000px) { .box ul { columns: 3; } }
+        .box li { break-inside: avoid; padding: 6px 0 6px 22px; position: relative; font-size: 0.97rem; }
+        .box li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 10px; height: 3px; background: var(--teal-ink); border-radius: 2px; }
+
+        /* ---------- Facts ---------- */
+        .facts { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 44px; }
+        @media (min-width: 760px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+        .fact { background: var(--surface); padding: 24px 22px; }
+        .fact b { display: block; font-size: 2.1rem; font-weight: 900; letter-spacing: -0.02em; color: var(--teal-ink); line-height: 1.1; }
+        .fact span { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+
+        /* ---------- Gallery ---------- */
+        .gallery-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .gallery-btns { display: flex; gap: 10px; }
+        .gallery-btns button { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+        .gallery-btns button:hover { border-color: var(--teal); }
+        .gallery-btns svg { width: 20px; height: 20px; }
+        .gallery-track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 36px 16px 30px; scroll-padding: 0 16px; scrollbar-width: thin; }
+        @media (min-width: 1216px) { .gallery-track { padding-left: calc((100vw - 1160px) / 2 + 28px); scroll-padding-left: calc((100vw - 1160px) / 2 + 28px); } }
+        .gallery-track figure { flex: none; width: 236px; scroll-snap-align: start; }
+        .gallery-track figcaption { margin-top: 14px; font-weight: 700; font-size: 0.95rem; text-align: center; }
+
+        /* ---------- Privacy ---------- */
+        .privacy { display: grid; gap: 28px; align-items: start; }
+        @media (min-width: 900px) { .privacy { grid-template-columns: 1fr 1fr; gap: 64px; } }
+        .privacy p { color: var(--muted); font-size: 1.1rem; }
+        .privacy p + p { margin-top: 14px; }
+
+        /* ---------- Compare ---------- */
+        .vs-grid { display: grid; gap: 22px; margin-top: 40px; }
+        @media (min-width: 860px) { .vs-grid { grid-template-columns: repeat(3, 1fr); } }
+        .vs { border-left: 4px solid var(--teal); padding: 4px 0 4px 18px; }
+        .vs p { color: var(--muted); margin-top: 8px; font-size: 0.98rem; }
+        .comparison-table-wrap { margin-top: 48px; overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+        .comparison-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.95rem; }
+        .comparison-table th, .comparison-table td { padding: 13px 14px; text-align: center; border-bottom: 1px solid var(--line); }
+        .comparison-table th { font-weight: 800; vertical-align: bottom; }
+        .comparison-table th .price { display: block; font-weight: 500; font-size: 0.8rem; color: var(--muted); }
+        .comparison-table td:first-child, .comparison-table th:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); font-weight: 600; }
+        .comparison-table tr:last-child td { border-bottom: 0; }
+        .comparison-table .highlight-col { background: var(--teal-tint); }
+        .comparison-table th.highlight-col { color: var(--teal-ink); }
+        .table-check { color: var(--teal-ink); font-weight: 900; font-size: 1.1rem; }
+        .table-x { color: var(--muted); opacity: 0.7; }
+        .table-partial { color: var(--muted); font-size: 0.85rem; }
+        .comparison-footnote { margin-top: 14px; color: var(--muted); font-size: 0.85rem; }
+
+        /* ---------- FAQ ---------- */
+        .faq-list { margin-top: 36px; border-top: 1px solid var(--line); max-width: 860px; }
+        .faq-item { border-bottom: 1px solid var(--line); }
+        .faq-question { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 2px; background: none; border: 0; color: var(--ink); font: inherit; font-weight: 700; font-size: 1.08rem; text-align: left; cursor: pointer; }
+        .faq-question svg { width: 22px; height: 22px; flex: none; color: var(--teal-ink); transition: transform .2s; }
+        .faq-item.active .faq-question svg { transform: rotate(180deg); }
+        .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s ease; }
+        .faq-item.active .faq-answer { grid-template-rows: 1fr; }
+        .faq-answer-inner { overflow: hidden; color: var(--muted); padding: 0 2px; }
+        .faq-item.active .faq-answer-inner { padding-bottom: 22px; }
+        .faq-answer-inner strong { color: var(--ink); }
+
+        /* ---------- Guides ---------- */
+        .guide-featured { display: grid; gap: 8px; margin-top: 36px; padding: 28px; border-radius: var(--radius); background: var(--teal); color: #fff; text-decoration: none; box-shadow: inset 0 0 0 4px var(--teal), inset 0 0 0 6px rgba(255,255,255,0.9); }
+        .guide-featured h3 { font-size: 1.5rem; }
+        .guide-featured p { opacity: 0.92; max-width: 70ch; }
+        .guide-featured .go { font-weight: 800; margin-top: 6px; text-decoration: underline; text-underline-offset: 4px; }
+        .guide-list { list-style: none; margin-top: 10px; }
+        .guide-list a { display: grid; gap: 4px; padding: 20px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+        .guide-list a:hover h3 { color: var(--teal-ink); text-decoration: underline; text-underline-offset: 4px; }
+        .guide-list p { color: var(--muted); font-size: 0.97rem; }
+        @media (min-width: 900px) { .guide-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+
+        /* ---------- More apps ---------- */
+        .apps-grid { display: grid; gap: 16px; margin-top: 36px; }
+        @media (min-width: 640px) { .apps-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1000px) { .apps-grid { grid-template-columns: repeat(3, 1fr); } }
+        .app-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-content: start; }
+        .app-card-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; grid-row: span 2; }
+        .app-card-icon svg { width: 26px; height: 26px; color: #fff; stroke: #fff; }
+        .app-card h3 { font-size: 1.08rem; align-self: end; }
+        .app-card-tagline { font-size: 0.86rem; font-weight: 700; color: var(--muted) !important; }
+        .app-card p { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; margin-top: 12px; }
+        .app-card-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 0.92rem; font-weight: 700; }
+        .app-card-actions a { display: inline-flex; align-items: center; gap: 6px; }
+        .app-card-actions svg { width: 14px; height: 14px; }
+
+        /* ---------- Final call ---------- */
+        .final { text-align: center; }
+        .final .sign { max-width: 760px; margin: 0 auto; padding: 48px 28px 44px; border-radius: 26px; box-shadow: inset 0 0 0 6px var(--teal), inset 0 0 0 10px #fff, 0 30px 60px -30px rgba(9, 50, 52, 0.6); }
+        .final h2 { margin: 0 auto; color: #fff; }
+        .final .sign p { margin: 14px auto 0; max-width: 46ch; opacity: 0.94; }
+        .final .stores { justify-content: center; margin-top: 28px; }
+        .final .store { background: #fff; color: #0b0f0f; border-color: #fff; }
+        .final .trial-note { color: #fff; opacity: 0.9; }
+        .android { max-width: 620px; margin: 48px auto 0; color: var(--muted); }
+        .android h3 { color: var(--ink); margin-bottom: 8px; font-size: 1.35rem; }
+        .android .stores { justify-content: center; margin-top: 18px; }
+        .android .store { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+
+        /* ---------- Footer ---------- */
+        footer { border-top: 1px solid var(--line); padding: 56px 0 36px; font-size: 0.95rem; }
+        .footer-inner { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+        @media (min-width: 700px) { .footer-inner { padding: 0 28px; } }
+        .footer-grid { display: grid; gap: 32px; }
+        @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+        .footer-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+        .footer-brand .nav-logo-icon { display: grid; place-items: center; background: var(--teal); }
+        .footer-brand .nav-logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+        .footer-tagline { color: var(--muted); margin-top: 12px; max-width: 36ch; }
+        .footer-col h4 { font-size: 0.95rem; margin-bottom: 12px; }
+        .footer-col ul { list-style: none; display: grid; gap: 8px; }
+        .footer-col a { color: var(--muted); text-decoration: none; }
+        .footer-col a:hover { color: var(--teal-ink); text-decoration: underline; }
+        .footer-bottom { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; color: var(--muted); }
     </style>
 </head>
 <body>
-
-<!-- Navigation -->
+<a class="skip" href="#main">Skip to content</a>
 <nav id="navbar">
-    <div class="nav-inner">
-        <a href="/" class="nav-logo">
-            <div class="nav-logo-icon">
-                <svg viewBox="0 0 24 24"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
-            </div>
-            <span>GigLedger</span>
-        </a>
-        <div class="nav-links">
+    <div class="wrap nav-inner">
+        <a href="/" class="nav-logo"><img src="/icon-192.png" width="34" height="34" alt=""><span>GigLedger</span></a>
+        <div class="nav-links" id="nav-links">
             <a href="#features">Features</a>
             <a href="#screenshots">Screenshots</a>
             <a href="#faq">FAQ</a>
             <a href="#guides">Guides</a>
-            <a href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" class="nav-cta" target="_blank">Download App</a>
+            <a href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" class="nav-cta" target="_blank" rel="noopener">Download App</a>
         </div>
-        <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">
-            <span></span><span></span><span></span>
-        </button>
+        <button class="mobile-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
     </div>
 </nav>
 
+<main id="main">
 <!-- Hero -->
 <section class="hero">
-    <div class="hero-inner">
+    <div class="wrap hero-grid">
         <div class="hero-content">
-            <div class="hero-badge">Built for Gig Workers</div>
-            <h1>Track. Deduct.<br><em>Save.</em></h1>
-            <p class="hero-subtitle">
-                The smartest way to track your gig income, mileage, and tax deductions.
-                Built for DoorDash, Uber, Instacart, Lyft, and every gig platform.
-            </p>
-            <div class="hero-ctas">
-                <a href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" class="btn-primary" target="_blank">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-                    Download on App Store
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.gigledger.android&referrer=utm_source%3Dgigledger.org%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" class="btn-secondary" target="_blank" rel="noopener">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 2.226l1.392-2.092a.404.404 0 00-.14-.554.408.408 0 00-.559.137L16.8 1.837a7.027 7.027 0 00-4.8-1.754 7.027 7.027 0 00-4.8 1.754L5.784-.283a.408.408 0 00-.559-.137.404.404 0 00-.14.554l1.392 2.092C3.517 3.862 1.5 6.814 1.5 10.2h21c0-3.386-2.017-6.338-4.977-7.974zM7.5 7.8a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8zM1.5 11.4v7.8a1.2 1.2 0 002.4 0v-7.8H1.5zm2.4 0v9a1.8 1.8 0 001.8 1.8h1.2v2.4a1.2 1.2 0 002.4 0v-2.4h2.4v2.4a1.2 1.2 0 002.4 0v-2.4h1.2a1.8 1.8 0 001.8-1.8v-9H3.9zm16.2 0v7.8a1.2 1.2 0 002.4 0v-7.8h-2.4z"/></svg>
-                    Get it on Google Play
-                </a>
+            <h1>Know what every mile really paid.</h1>
+            <p class="lede">GigLedger tracks your gig earnings, miles and expenses in one app, shows your real profit per mile and per hour, and has your taxes ready when it&rsquo;s time to file. Made by a DoorDash driver.</p>
+            <div class="stores">
+                <a class="store" href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+                <a class="store" href="https://play.google.com/store/apps/details?id=com.gigledger.android&amp;referrer=utm_source%3Dgigledger.org%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 2.226l1.392-2.092a.404.404 0 00-.14-.554.408.408 0 00-.559.137L16.8 1.837a7.027 7.027 0 00-4.8-1.754 7.027 7.027 0 00-4.8 1.754L5.784-.283a.408.408 0 00-.559-.137.404.404 0 00-.14.554l1.392 2.092C3.517 3.862 1.5 6.814 1.5 10.2h21c0-3.386-2.017-6.338-4.977-7.974zM7.5 7.8a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8zM1.5 11.4v7.8a1.2 1.2 0 002.4 0v-7.8H1.5zm2.4 0v9a1.8 1.8 0 001.8 1.8h1.2v2.4a1.2 1.2 0 002.4 0v-2.4h2.4v2.4a1.2 1.2 0 002.4 0v-2.4h1.2a1.8 1.8 0 001.8-1.8v-9H3.9zm16.2 0v7.8a1.2 1.2 0 002.4 0v-7.8h-2.4z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
             </div>
+            <p class="trial-note">14 days free with every feature. No card needed to start.</p>
+        </div>
 
-            <div class="promo-banner" id="promo">
-                <div class="promo-label">Save $20 on your first year</div>
-                <div class="promo-code-row">
+        <div class="promo" id="promo">
+                <div class="promo-top">
+                    <span class="promo-label">Save $20 on your first year</span>
                     <span class="promo-code" id="promo-code-text">GIGSAVE20</span>
-                    <button class="promo-copy-btn" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('GIGSAVE20').then(()=>{this.textContent='Copied!';setTimeout(()=>this.textContent='Copy code',1600)})">Copy code</button>
+                    <button class="promo-copy-btn" type="button" onclick="copyPromo(this)">Copy code</button>
                 </div>
-                <p class="promo-details">
-                    iPhone: <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6759967979&amp;code=GIGSAVE20" target="_blank" rel="noopener">tap to redeem</a> &mdash; your first year for $49.99 instead of $69.99.<br>
-                    Android: install from Google Play, then at the subscribe screen tap the arrow next to the payment method and choose <em>Redeem code</em> &mdash; 30-day free trial.
-                </p>
-                <div class="promo-expiry">No end date on iPhone &middot; Android code starts October 5, 2026 &middot; new subscribers on Android</div>
-            </div>
-            <div class="ledger-receipt" aria-label="Example mileage deduction for tax year 2026">
-                <div class="ledger-eyebrow">Mileage Ledger &middot; Tax Year 2026</div>
-                <div class="ledger-row">
-                    <span>Jan&ndash;Jun &middot; 6,205 mi &times; $0.725</span>
-                    <span class="dots" aria-hidden="true"></span>
-                    <span class="ledger-amount" data-count="4498.63">$4,498.63</span>
-                </div>
-                <div class="ledger-row">
-                    <span>Jul&ndash;Dec &middot; 6,642 mi &times; $0.76</span>
-                    <span class="dots" aria-hidden="true"></span>
-                    <span class="ledger-amount" data-count="5047.92">$5,047.92</span>
-                </div>
-                <div class="ledger-row ledger-total">
-                    <span>Your deduction</span>
-                    <span class="dots" aria-hidden="true"></span>
-                    <span class="ledger-amount" data-count="9546.55">$9,546.55</span>
-                </div>
-                <p class="ledger-footnote">Every trip valued at the IRS rate on its date &mdash; automatically.</p>
-            </div>
+                <p class="promo-details">iPhone: <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6759967979&amp;code=GIGSAVE20" target="_blank" rel="noopener">tap to redeem</a> for your first year at $49.99 instead of $69.99. Android: install from Google Play, then on the subscribe screen tap the arrow next to the payment method and choose <em>Redeem code</em> for a 30-day free trial.</p>
+                <p class="promo-expiry">No end date on iPhone. On Android the code is for new subscribers and runs through October 4, 2027.</p>
         </div>
-        <div class="hero-visual fade-up">
-            <div class="phone-mockup">
-                <img src="images/dashboard-new.png" width="1290" height="2796" alt="GigLedger gig worker dashboard showing earnings, mileage, and tax deduction summary" id="hero-screenshot">
-            </div>
-            <div class="phone-mockup-secondary">
-                <img src="images/earnings-new.png" width="1290" height="2796" alt="GigLedger multi-platform earnings tracker for DoorDash, Uber, and Instacart">
+
+        <div class="hero-visual">
+            <div class="phone"><picture><source srcset="/images/v2/dashboard-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/dashboard-light.webp" width="640" height="1387" alt="GigLedger dashboard for a gig driver showing this year's earnings, real profit, mileage deduction and estimated tax" fetchpriority="high" decoding="async"></picture></div>
+            <div class="sign" aria-label="Example mileage deduction for tax year 2026">
+                <div class="sign-title">2026 mileage deduction</div>
+                <div class="sign-row"><span>Jan&ndash;Jun: 6,205 mi at $0.725</span><span class="leader" aria-hidden="true"></span><span class="amt" data-count="4498.63">$4,498.63</span></div>
+                <div class="sign-row"><span>Jul&ndash;Dec: 6,642 mi at $0.76</span><span class="leader" aria-hidden="true"></span><span class="amt" data-count="5047.92">$5,047.92</span></div>
+                <div class="sign-row sign-total"><span>Your deduction</span><span class="leader" aria-hidden="true"></span><span class="amt" data-count="9546.55">$9,546.55</span></div>
+                <p class="sign-note">Example for a full-time driver. GigLedger values every trip at the IRS rate for its own date.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- How It Works -->
-<section class="how-it-works">
-    <div class="section-inner">
-        <div class="section-label" style="text-align: center; display: block;">How It Works</div>
-        <h2 class="section-title" style="text-align: center;">Three steps. Zero headaches.</h2>
-        <p class="section-subtitle" style="text-align: center; margin-left: auto; margin-right: auto;">No accounting degree required. GigLedger handles the hard stuff so you can focus on earning.</p>
-        <div class="steps-row">
-            <div class="step-card fade-up">
-                <div class="step-number" style="background: rgba(13, 115, 119, 0.12);">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
-                <div class="step-label">Step 1</div>
-                <h3>Drive & Earn</h3>
-                <p>Just drive. GigLedger's GPS auto-tracks every mile in the background and calculates your IRS deduction in real time.</p>
+<!-- Platforms on the road -->
+<div class="road">
+    <div class="wrap road-inner">
+        <span class="road-label">Reads pay screens from</span>
+        <ul>
+            <li><i style="background:#FF3008"></i>DoorDash</li>
+            <li><i style="background:#06C167"></i>Uber Eats</li>
+            <li><i style="background:#43B02A"></i>Instacart</li>
+            <li><i style="background:#F63440"></i>Grubhub</li>
+            <li><i style="background:#FF9900"></i>Amazon Flex</li>
+            <li><i style="background:#FDBB30"></i>Spark</li>
+            <li><i style="background:#EA0D8E"></i>Lyft</li>
+            <li><i style="background:#3BB273"></i>Shipt</li>
+        </ul>
+    </div>
+</div>
+
+<!-- How it works -->
+<section class="how" id="how">
+    <div class="wrap">
+        <h2>Three stops between your shift and your tax return.</h2>
+        <p class="lede">No accounting degree needed. GigLedger does the math as you go.</p>
+        <ol class="miles">
+            <li><div class="marker" aria-hidden="true">1</div><div><h3>Drive</h3><p>Tap Start shift, or let auto-tracking notice you&rsquo;re driving. Every delivery is saved as its own business trip with a map, valued at the IRS rate for that day.</p></div></li>
+            <li><div class="marker" aria-hidden="true">2</div><div><h3>Snap your pay screen</h3><p>Screenshot your DoorDash, Uber Eats or Instacart earnings and GigLedger reads in base pay, tips, deliveries and time. No typing.</p></div></li>
+            <li><div class="marker" aria-hidden="true">3</div><div><h3>File</h3><p>Your Schedule C preview, quarterly estimates and a full tax packet are ready all year. Hand them to your tax preparer or import into TurboTax.</p></div></li>
+        </ol>
+    </div>
+</section>
+
+<!-- Showcase -->
+<section class="show" id="features">
+    <div class="wrap">
+        <div class="show-row">
+            <div class="show-text">
+                <h2>See your real profit, not just your pay.</h2>
+                <p>The dashboard shows what you earned, what you kept after gas and costs, your mileage deduction and the tax to set aside. Earnings break down by day, by app and by delivery.</p>
+                <ul class="ticks">
+                    <li>Your real $/mile and $/hour for today, this week and this year</li>
+                    <li>DoorDash, Uber Eats, Instacart, Grubhub, Spark and any 1099 work in one list</li>
+                    <li>A weekly goal that tells you what each day still needs</li>
+                </ul>
             </div>
-            <div class="step-card fade-up">
-                <div class="step-number" style="background: rgba(245, 158, 11, 0.12);">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                </div>
-                <div class="step-label">Step 2</div>
-                <h3>Snap & Import</h3>
-                <p>Screenshot your DoorDash, Uber Eats, or Instacart earnings. OCR extracts base pay, tips, deliveries, and time automatically.</p>
+            <div class="pair">
+                <div class="phone"><picture><source srcset="/images/v2/dashboard-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/dashboard-light.webp" width="640" height="1387" alt="GigLedger dashboard with earnings, net profit, mileage deduction and tax overview" loading="lazy" decoding="async"></picture></div>
+                <div class="phone"><picture><source srcset="/images/v2/earnings-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/earnings-light.webp" width="640" height="1387" alt="GigLedger earnings list with a card for each delivery from DoorDash, Uber Eats and Instacart" loading="lazy" decoding="async"></picture></div>
             </div>
-            <div class="step-card fade-up">
-                <div class="step-number" style="background: rgba(16, 185, 129, 0.12);">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                </div>
-                <div class="step-label">Step 3</div>
-                <h3>Save at Tax Time</h3>
-                <p>Export a Schedule C preview, quarterly estimates, and a complete tax packet. Hand it to your CPA or import into TurboTax.</p>
+        </div>
+
+        <div class="show-row flip">
+            <div class="show-text">
+                <h2>Every mile on the map, and in your deduction.</h2>
+                <p>Automatic GPS tracking records each trip and its route. Jitter filtering drops phantom miles, signal-loss recovery keeps going through tunnels and parking garages, and commute miles are split from delivery miles for you.</p>
+                <ul class="ticks">
+                    <li>2026 IRS rates by trip date: $0.725/mi Jan&ndash;Jun, $0.76/mi Jul&ndash;Dec</li>
+                    <li>Start and end shifts from the app, Control Center, the Lock Screen, Siri or your Apple Watch</li>
+                    <li>A shift summary points out any GPS gaps so you can fix them</li>
+                </ul>
+            </div>
+            <div class="pair">
+                <div class="phone"><picture><source srcset="/images/v2/mileage-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/mileage-light.webp" width="640" height="1387" alt="GigLedger mileage log with automatically tracked business trips and their IRS deduction" loading="lazy" decoding="async"></picture></div>
+                <div class="phone"><picture><source srcset="/images/v2/trip-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/trip-light.webp" width="640" height="1387" alt="A single tracked delivery trip in GigLedger with its route drawn on a map" loading="lazy" decoding="async"></picture></div>
+            </div>
+        </div>
+
+        <div class="show-row">
+            <div class="show-text">
+                <h2>Tax time, without the shoebox.</h2>
+                <p>GigLedger estimates your self-employment, federal, state and local tax as you work, so you know what to set aside after every shift. When it&rsquo;s time to file, everything is already sorted by Schedule C line.</p>
+                <ul class="ticks">
+                    <li>Quarterly payment dates, amounts and reminders</li>
+                    <li>Tax packet PDF and TurboTax CSV in one tap</li>
+                    <li>Vehicle depreciation, health insurance deduction and a what-if planner</li>
+                </ul>
+            </div>
+            <div class="pair">
+                <div class="phone"><picture><source srcset="/images/v2/tax-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/tax-light.webp" width="640" height="1387" alt="GigLedger tax center with estimated self-employment tax and quarterly payments" loading="lazy" decoding="async"></picture></div>
+                <div class="phone"><picture><source srcset="/images/v2/schedulec-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/schedulec-light.webp" width="640" height="1387" alt="GigLedger Schedule C preview with gross income, car expenses and net profit" loading="lazy" decoding="async"></picture></div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Social Proof -->
-<section class="social-proof">
-    <div class="section-inner">
-        <div class="proof-header">
-            <div class="section-label" style="text-align: center; display: block;">Built for the Gig Economy</div>
-            <h2 class="section-title" style="text-align: center;">Join gig workers who are keeping<br>more of what they earn.</h2>
-        </div>
-        <div class="proof-stats">
-            <div class="proof-stat-card fade-up">
-                <div class="proof-stat-value" style="color: var(--teal-light);">$7,000+</div>
-                <div class="proof-stat-label">Average annual deductions found by tracking mileage and expenses</div>
-            </div>
-            <div class="proof-stat-card fade-up">
-                <div class="proof-stat-value" style="color: var(--amber);">$0.76</div>
-                <div class="proof-stat-label">Per mile IRS rate since July 1, 2026 (up from $0.725) — GigLedger applies the right rate to every trip</div>
-            </div>
-            <div class="proof-stat-card fade-up">
-                <div class="proof-stat-value" style="color: var(--green);">5 min</div>
-                <div class="proof-stat-label">Average daily time spent — screenshot, tap, done</div>
-            </div>
-            <div class="proof-stat-card fade-up">
-                <div class="proof-stat-value" style="color: var(--purple);">100%</div>
-                <div class="proof-stat-label">Private and on-device. No cloud servers. No data selling.</div>
-            </div>
-        </div>
-        <div class="proof-platforms">
-            <div class="proof-platforms-label">Works with all major gig platforms</div>
-            <div class="platform-logos">
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #FF3008;"></span>
-                    DoorDash
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #06C167;"></span>
-                    Uber Eats
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #43B02A;"></span>
-                    Instacart
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #F63440;"></span>
-                    Grubhub
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #FF9900;"></span>
-                    Amazon Flex
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #EA580C;"></span>
-                    Spark
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: #EA0D8E;"></span>
-                    Lyft
-                </div>
-                <div class="platform-logo">
-                    <span class="platform-dot" style="background: var(--text-secondary);"></span>
-                    + Any 1099 Work
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<!-- What's new + all features -->
+<section class="all">
+    <div class="wrap">
+        <h2>Everything a driver needs at tax time.</h2>
+        <p class="lede">Earnings, miles, expenses and tax estimates, in one place and on your phone.</p>
 
-<!-- Features -->
-<section class="features" id="features">
-    <div class="section-inner">
-        <div class="section-label">Features</div>
-        <h2 class="section-title">Everything you need<br>at tax time.</h2>
-        <p class="section-subtitle">GigLedger puts your earnings, mileage, expenses, and tax estimates all in one place.</p>
+        <div class="new-grid">
+            <div class="new-item"><span class="tag">New</span><h3>One-tap shift mode</h3><p>Tap Start shift when you go online and End shift when you&rsquo;re done. Each delivery still saves as its own trip with its own map.</p></div>
+            <div class="new-item"><span class="tag">New</span><h3>Dash two apps at once</h3><p>Set &ldquo;Ask each time&rdquo; and your Apple Watch shows a Done button for each app, so every delivery lands on the right one.</p></div>
+            <div class="new-item"><span class="tag">New</span><h3>Bring your miles with you</h3><p>Switching from MileIQ, Everlance, Stride or a spreadsheet? Import your log in about a minute, previewed first, with one-tap undo.</p></div>
+        </div>
 
-        <div class="features-grid">
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(13, 115, 119, 0.12); color: var(--teal-light);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                </div>
-                <h3>New: One-Tap Shift Mode</h3>
-                <p>Tap Start shift when you go online and End shift when you&rsquo;re done &mdash; from the app, Control Center, the Lock Screen or Siri. Each delivery still saves as its own business trip with its own map, and a shift summary points out any GPS gaps so you can fix them.</p>
+        <div class="groups">
+            <div class="group">
+                <h3>On the road</h3>
+                <dl>
+                    <div><dt>Auto mileage tracking</dt><dd>GPS trip detection with jitter filtering and signal-loss recovery. Survives app kills.</dd></div>
+                    <div><dt>Apple Watch companion</dt><dd>Live miles, GPS signal, delivery count and your daily goal on your wrist. Tap Delivery Done and the phone stays in the mount.</dd></div>
+                    <div><dt>Commute split</dt><dd>Driving to your first pickup is kept apart from delivery miles, the way the IRS wants it.</dd></div>
+                </dl>
             </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(245, 158, 11, 0.12); color: var(--amber);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="9" height="13" rx="2"/><rect x="13" y="4" width="9" height="13" rx="2"/></svg>
-                </div>
-                <h3>New: Dash Two Apps at Once</h3>
-                <p>Running DoorDash and Uber Eats together? Set &ldquo;Ask each time&rdquo; and your Apple Watch shows a Done button for each app, so every delivery is tagged to the right one. Switch apps from the &ldquo;Driving for&rdquo; line, and your $/hour never counts the same hours twice.</p>
+            <div class="group">
+                <h3>After each shift</h3>
+                <dl>
+                    <div><dt>Screenshot import</dt><dd>Snap your earnings screen and GigLedger finds the app, pay, tips, deliveries and time. Uber Eats imports trip by trip.</dd></div>
+                    <div><dt>Expenses and fuel</dt><dd>Scan gas receipts for MPG and cost per mile. Log phone bills, insurance and repairs, or set them up once as recurring.</dd></div>
+                    <div><dt>Weekly goal and recap</dt><dd>Pick a weekly target and your driving days. Every Monday you get last week&rsquo;s miles, deduction and $/hour.</dd></div>
+                </dl>
             </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--green);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </div>
-                <h3>New: Bring Your Miles With You</h3>
-                <p>Switching from MileIQ, Everlance, Stride, or a spreadsheet? Import your existing log in about a minute. Every trip is previewed first, valued at the IRS rate for its own date, personal trips stay out of your deduction, and anything already in GigLedger is skipped &mdash; so nothing counts twice. <a href="/blog-switch-from-mileiq-stride-everlance.html" style="color: var(--teal-light);">How to export from each app &rarr;</a></p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(13, 115, 119, 0.12); color: var(--teal-light);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-                </div>
-                <h3>Auto Mileage Tracking</h3>
-                <p>Automatic GPS trip detection with jitter filtering and signal-loss recovery. Every trip is valued at the IRS rate on its date &mdash; $0.725/mi Jan&ndash;Jun, $0.76/mi Jul&ndash;Dec 2026 &mdash; and commute miles are auto-split from delivery miles.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--green);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                </div>
-                <h3>Multi-Platform Earnings</h3>
-                <p>Log income from DoorDash, Uber, Instacart, Lyft, Grubhub, and any 1099 platform. Filter by platform and month with collapsible daily breakdowns.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(245, 158, 11, 0.12); color: var(--amber);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                </div>
-                <h3>Screenshot Import (OCR)</h3>
-                <p>Snap your earnings screen from DoorDash, Uber Eats, Instacart, Grubhub, Amazon Flex, or Spark Driver. OCR detects the platform and extracts pay, tips, deliveries, and time &mdash; and Uber Eats imports trip by trip from Earnings Activity.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(13, 115, 119, 0.12); color: var(--teal-light);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-                </div>
-                <h3>Real-Time Tax Estimates</h3>
-                <p>Self-employment, federal, state, and local tax calculated after every dash. Know exactly what to set aside &mdash; no April surprises.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--green);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                </div>
-                <h3>Schedule C &amp; Tax Packet</h3>
-                <p>A live Schedule C preview organized by IRS line item, plus a complete accountant-ready packet: mileage log, expenses, 1099s, and quarterly payments. Export as PDF or TurboTax CSV.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(245, 158, 11, 0.12); color: var(--amber);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                </div>
-                <h3>Expense &amp; Fuel Tracking</h3>
-                <p>Scan gas receipts to create fuel entries with MPG and cost-per-mile. Log phone bills, insurance, and repairs &mdash; or set them up once as recurring expenses.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(13, 115, 119, 0.12); color: var(--teal-light);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><polyline points="12 9 12 12 13.5 13.5"/><path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"/></svg>
-                </div>
-                <h3>Apple Watch Companion</h3>
-                <p>Live miles, GPS signal strength, delivery count, and daily goal progress on your wrist. Tap &ldquo;Delivery Done&rdquo; &mdash; or a Done button for each app when you dash two at once &mdash; and your phone stays in the mount.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(245, 158, 11, 0.12); color: var(--amber);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                </div>
-                <h3>Weekly Goal &amp; Recap</h3>
-                <p>Pick what you want to make this week and how many days you&rsquo;ll drive. GigLedger tells you what each day needs, re-works it after every dash, and sends a Monday recap of last week&rsquo;s miles, deduction and $/hour.</p>
-            </div>
-            <div class="feature-card fade-up">
-                <div class="feature-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--green);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <h3>100% Private</h3>
-                <p>Your records stay on your device and, on iPhone and iPad, in your own private iCloud. We keep none of it on our servers. No tracking, no ads, no data selling &mdash; just anonymous usage stats you can switch off. Your finances are nobody&rsquo;s product.</p>
+            <div class="group">
+                <h3>At tax time</h3>
+                <dl>
+                    <div><dt>Live tax estimates</dt><dd>Self-employment, federal, state and local tax worked out after every dash. No April surprises.</dd></div>
+                    <div><dt>Schedule C and tax packet</dt><dd>A live Schedule C preview by IRS line, plus a packet for your preparer: mileage log, expenses, 1099s and quarterly payments.</dd></div>
+                    <div><dt>Quarterly reminders</dt><dd>See what&rsquo;s due and when, and get a nudge before each deadline.</dd></div>
+                </dl>
             </div>
         </div>
 
-        <div class="feature-checklist fade-up">
+        <div class="box">
             <h3>Also in the box</h3>
             <ul>
-                <li>Receipt &amp; 1099 scanner</li>
-                <li>Import your mileage log from MileIQ, Everlance, Stride, Solo, or any CSV &mdash; with one-tap undo</li>
+                <li>Receipt and 1099 scanner</li>
+                <li>Import from MileIQ, Everlance, Stride, Solo or any CSV, with one-tap undo</li>
                 <li>Merge same-day entries</li>
                 <li>Daily earnings goals</li>
-                <li>Quarterly payment reminders</li>
-                <li>Earnings heatmap &mdash; your best days, hours &amp; areas from your own history</li>
-                <li>&ldquo;My Dash Numbers&rdquo; share card &mdash; your deliveries, earnings, miles &amp; deduction as one clean image</li>
+                <li>Earnings heatmap: your best days, hours and areas</li>
+                <li>&ldquo;My Dash Numbers&rdquo; share card</li>
                 <li>Health insurance deduction</li>
-                <li>Vehicle depreciation (MACRS &amp; Section 179)</li>
+                <li>Vehicle depreciation (MACRS and Section 179)</li>
                 <li>Maintenance tracker with service alerts</li>
-                <li>What-If tax planner</li>
+                <li>What-if tax planner</li>
                 <li>Recurring expenses</li>
-                <li>CSV import &amp; TurboTax export</li>
-                <li>iCloud sync (iOS)</li>
-                <li>Home-screen widgets</li>
+                <li>CSV import and TurboTax export</li>
+                <li>iCloud sync between iPhone and iPad</li>
+                <li>Home Screen widgets</li>
             </ul>
         </div>
-    </div>
-</section>
 
-<!-- Showcase: Dashboard & Earnings -->
-<section class="showcase">
-    <div class="showcase-row fade-up">
-        <div class="showcase-text">
-            <h3>Know your numbers<br>at a glance.</h3>
-            <p>Your dashboard shows total earnings, net profit, mileage deductions, and estimated tax at a glance. Drill into per-delivery breakdowns with avg/hour and avg/delivery stats.</p>
-            <ul class="showcase-list">
-                <li>&ldquo;Your numbers&rdquo;: your real $/mile and $/hour for today, this week and this year</li>
-                <li>Multi-platform earnings with daily breakdowns</li>
-                <li>Scan screenshots from DoorDash, Uber Eats, Instacart, Grubhub, and Amazon Flex</li>
-                <li>Set daily earnings goals with progress tracking</li>
-                <li>Merge same-day entries and CSV import</li>
-            </ul>
-        </div>
-        <div class="showcase-phones">
-            <div class="showcase-phone"><img src="images/dashboard-new.png" width="1290" height="2796" alt="GigLedger dashboard showing total earnings, net profit, mileage deduction, and tax overview"></div>
-            <div class="showcase-phone"><img src="images/earnings-new.png" width="1290" height="2796" alt="GigLedger earnings tracking with per-delivery breakdown and platform filter"></div>
-        </div>
-    </div>
-
-    <div class="showcase-row reversed fade-up">
-        <div class="showcase-text">
-            <h3>Every mile is<br>money saved.</h3>
-            <p>Automatic GPS trip detection while you drive. GigLedger records your route, maps every trip, and calculates deductions at the 2026 IRS rate. GPS jitter filtering eliminates phantom distance, and signal-loss recovery keeps tracking through tunnels and garages.</p>
-            <ul class="showcase-list">
-                <li>Auto-tracking detects driving automatically</li>
-                <li>GPS accuracy indicator and jitter filtering</li>
-                <li>Auto-splits commute from delivery miles</li>
-                <li>Survives app kills, tunnels, and signal loss</li>
-                <li>2026 IRS rates applied by trip date ($0.725/mi Jan&ndash;Jun &middot; $0.76/mi Jul&ndash;Dec)</li>
-            </ul>
-        </div>
-        <div class="showcase-phones">
-            <div class="showcase-phone"><img src="images/mileage-new.png" width="1290" height="2796" alt="GigLedger mileage tracker with auto-tracking, GPS route maps, and IRS deduction calculator"></div>
-            <div class="showcase-phone"><img src="images/expenses-new.png" width="1290" height="2796" alt="GigLedger expense tracker with receipt scanning and category filters"></div>
-        </div>
-    </div>
-
-    <div class="showcase-row fade-up">
-        <div class="showcase-text">
-            <h3>Tax time,<br>without the stress.</h3>
-            <p>GigLedger estimates your self-employment tax, federal income tax, state tax, and local EIT in real time. Export a Schedule C preview, tax packet PDF, or TurboTax CSV.</p>
-            <ul class="showcase-list">
-                <li>SE tax, federal, state, and local estimates</li>
-                <li>Quarterly payment tracking and reminders</li>
-                <li>One-tap tax packet PDF or TurboTax CSV export</li>
-                <li>Vehicle depreciation &amp; maintenance tracking</li>
-                <li>Health insurance deduction &amp; What-If planner</li>
-            </ul>
-        </div>
-        <div class="showcase-phones">
-            <div class="showcase-phone"><img src="images/tax-center-new.png" width="1290" height="2796" alt="GigLedger tax center with SE tax, state tax, local EIT, quarterly payments, and filing tools"></div>
-            <div class="showcase-phone"><img src="images/schedule-c.png" width="1290" height="2796" alt="GigLedger Schedule C preview with Form 1040 income, expenses, net profit, and self-employment tax"></div>
+        <div class="facts">
+            <div class="fact"><b class="num">$0.76</b><span>per mile, the IRS rate since July 1, 2026. Earlier trips keep $0.725.</span></div>
+            <div class="fact"><b class="num">8</b><span>gig apps whose pay screens GigLedger can read</span></div>
+            <div class="fact"><b class="num">14 days</b><span>free with every feature, then $8.99/month or $69.99/year</span></div>
+            <div class="fact"><b class="num">0</b><span>of your records kept on our servers</span></div>
         </div>
     </div>
 </section>
 
 <!-- Gallery -->
 <section class="gallery" id="screenshots">
-    <div class="section-inner">
-        <div class="section-label">Screenshots</div>
-        <h2 class="section-title">See it in action.</h2>
+    <div class="wrap gallery-head">
+        <div>
+            <h2>See it in action.</h2>
+            <p class="lede">Screens from the current app. Pictures follow your light or dark setting.</p>
+        </div>
+        <div class="gallery-btns">
+            <button type="button" aria-label="Scroll screenshots left" onclick="slideGallery(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" aria-label="Scroll screenshots right" onclick="slideGallery(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
     </div>
-    <div class="gallery-track">
-        <div class="gallery-item"><img src="images/dashboard-new.png" width="1290" height="2796" alt="GigLedger dashboard with earnings, net profit, mileage deduction, and tax overview" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/earnings-new.png" width="1290" height="2796" alt="GigLedger earnings tracker with per-delivery breakdown and platform filters" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/mileage-new.png" width="1290" height="2796" alt="GigLedger auto mileage tracking with GPS route maps and IRS deduction" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/expenses-new.png" width="1290" height="2796" alt="GigLedger expense tracker with deductible totals and category filters" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/tax-center-new.png" width="1290" height="2796" alt="GigLedger tax center with SE tax, state tax, local EIT, and filing tools" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/driving-analytics.png" width="1290" height="2796" alt="GigLedger driving analytics with earnings heatmap and best shifts by hour" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/schedule-c.png" width="1290" height="2796" alt="GigLedger Schedule C preview with Form 1040 income, expenses, net profit, and SE tax" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/auto-tracking.png" width="1290" height="2796" alt="GigLedger auto-tracking settings with motion sensors, default platform, and trip distance threshold" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/expense-categories.png" width="1290" height="2796" alt="GigLedger expense categories mapped to Schedule C lines for vehicle, business, and communication" loading="lazy"></div>
-        <!-- Duplicate for seamless loop -->
-        <div class="gallery-item"><img src="images/dashboard-new.png" width="1290" height="2796" alt="GigLedger dashboard" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/earnings-new.png" width="1290" height="2796" alt="GigLedger earnings" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/mileage-new.png" width="1290" height="2796" alt="GigLedger mileage" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/expenses-new.png" width="1290" height="2796" alt="GigLedger expenses" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/tax-center-new.png" width="1290" height="2796" alt="GigLedger tax center" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/driving-analytics.png" width="1290" height="2796" alt="GigLedger driving analytics heatmap" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/schedule-c.png" width="1290" height="2796" alt="GigLedger Schedule C preview" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/auto-tracking.png" width="1290" height="2796" alt="GigLedger auto-tracking settings" loading="lazy"></div>
-        <div class="gallery-item"><img src="images/expense-categories.png" width="1290" height="2796" alt="GigLedger expense categories Schedule C" loading="lazy"></div>
+    <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="GigLedger screenshots">
+        <figure><div class="phone"><picture><source srcset="/images/v2/dashboard-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/dashboard-light.webp" width="640" height="1387" alt="GigLedger dashboard with earnings, net profit, mileage deduction and tax overview" loading="lazy" decoding="async"></picture></div><figcaption>Dashboard</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/earnings-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/earnings-light.webp" width="640" height="1387" alt="GigLedger earnings tracker with a card for each delivery" loading="lazy" decoding="async"></picture></div><figcaption>Earnings</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/mileage-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/mileage-light.webp" width="640" height="1387" alt="GigLedger automatic mileage log with IRS deduction per trip" loading="lazy" decoding="async"></picture></div><figcaption>Mileage</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/trip-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/trip-light.webp" width="640" height="1387" alt="A tracked delivery trip with its route on a map" loading="lazy" decoding="async"></picture></div><figcaption>Trip map</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/expenses-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/expenses-light.webp" width="640" height="1387" alt="GigLedger expense tracker with deductible totals by category" loading="lazy" decoding="async"></picture></div><figcaption>Expenses</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/weekly-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/weekly-light.webp" width="640" height="1387" alt="GigLedger weekly summary of earnings, miles and expenses" loading="lazy" decoding="async"></picture></div><figcaption>Weekly summary</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/tax-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/tax-light.webp" width="640" height="1387" alt="GigLedger tax center with self-employment tax and quarterly payments" loading="lazy" decoding="async"></picture></div><figcaption>Tax center</figcaption></figure>
+        <figure><div class="phone"><picture><source srcset="/images/v2/schedulec-dark.webp" media="(prefers-color-scheme: dark)"><img src="/images/v2/schedulec-light.webp" width="640" height="1387" alt="GigLedger Schedule C preview with income, expenses and net profit" loading="lazy" decoding="async"></picture></div><figcaption>Schedule C</figcaption></figure>
     </div>
 </section>
 
-<!-- Why GigLedger -->
-<section class="why-section">
-    <div class="section-inner">
-        <div class="section-label">Why GigLedger</div>
-        <h2 class="section-title">Built for gig workers,<br>not accountants.</h2>
-        <p class="section-subtitle">Other apps are either too complex or way overpriced. GigLedger does exactly what you need — starting at $8.99/mo with a free 14-day trial.</p>
-        <div class="why-grid">
-            <div class="why-card fade-up">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                </div>
-                <h3>vs. QuickBooks Self-Employed</h3>
-                <p>QuickBooks charges $15+/month. GigLedger is just $8.99/mo with GPS jitter filtering, commute auto-splitting, fuel tracking, and an Apple Watch app that QuickBooks does not have. Try it free for 7 days.</p>
-            </div>
-            <div class="why-card fade-up">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <h3>vs. Stride / Everlance</h3>
-                <p>Stride and Everlance sell your data to insurance companies and tax services. GigLedger keeps your data on your device and in your own iCloud, never on our servers — plus it auto-splits commute from delivery miles and scans screenshots from 5 gig platforms. Zero data sharing.</p>
-            </div>
-            <div class="why-card fade-up">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                </div>
-                <h3>vs. MileIQ</h3>
-                <p>MileIQ only tracks mileage, and its unlimited plan is $13.99/mo with server-side processing. GigLedger does on-device GPS filtering, fuel tracking, multi-platform earnings, tax estimates, and Schedule C — all for $8.99/mo with no cloud dependency.</p>
-            </div>
+<!-- Privacy -->
+<section class="private">
+    <div class="wrap privacy">
+        <h2>Your money records stay yours.</h2>
+        <div>
+            <p>Your records stay on your phone and, on iPhone and iPad, in your own private iCloud. We keep none of it on our servers. No ads, no tracking, and nothing sold or shared.</p>
+            <p>The only thing that leaves the app is anonymous usage statistics, and you can switch those off in Settings. Your finances are nobody&rsquo;s product.</p>
         </div>
     </div>
 </section>
 
-<!-- Comparison Table -->
-<section class="comparison-section">
-    <div class="section-inner">
-        <div class="section-label" style="text-align: center; display: block;">Compare</div>
-        <h2 class="section-title" style="text-align: center;">How GigLedger Compares</h2>
-        <p class="section-subtitle" style="text-align: center; margin-left: auto; margin-right: auto;">Other apps charge more and do less. GigLedger is purpose-built for gig workers — with everything you need and nothing you do not.</p>
-        <div class="comparison-table-wrap">
+<!-- Compare -->
+<section class="compare">
+    <div class="wrap">
+        <h2>Built for gig workers, not accountants.</h2>
+        <p class="lede">Other apps are too complex or cost more. GigLedger does what drivers need, starting at $8.99/month after a free 14-day trial.</p>
+        <div class="vs-grid">
+            <div class="vs"><h3>vs. QuickBooks Self-Employed</h3><p>QuickBooks charges $15+/month. GigLedger is $8.99/month with GPS jitter filtering, commute auto-splitting, fuel tracking and an Apple Watch app that QuickBooks doesn&rsquo;t have. Try it free for 14 days.</p></div>
+            <div class="vs"><h3>vs. Stride and Everlance</h3><p>Stride and Everlance sell your data to insurance companies and tax services. GigLedger keeps your data on your device and in your own iCloud, never on our servers — plus it auto-splits commute from delivery miles and scans screenshots from 5 gig platforms. Zero data sharing.</p></div>
+            <div class="vs"><h3>vs. MileIQ</h3><p>MileIQ only tracks mileage, and its unlimited plan is $13.99/mo with server-side processing. GigLedger does on-device GPS filtering, fuel tracking, multi-platform earnings, tax estimates, and Schedule C — all for $8.99/mo with no cloud dependency.</p></div>
+        </div>
+<div class="comparison-table-wrap">
             <table class="comparison-table">
+<caption class="sr-only">GigLedger compared with Everlance, MileIQ, Stride and Gridwise</caption>
                 <thead>
                     <tr>
                         <th>Feature</th>
-                        <th class="highlight-col">GigLedger<br><span style="font-weight: 400; font-size: 0.75rem; text-transform: none; letter-spacing: 0;">$8.99/mo</span></th>
-                        <th>Everlance<br><span style="font-weight: 400; font-size: 0.75rem; text-transform: none; letter-spacing: 0;">$9/mo</span></th>
-                        <th>MileIQ<br><span style="font-weight: 400; font-size: 0.75rem; text-transform: none; letter-spacing: 0;">$14/mo</span></th>
-                        <th>Stride<br><span style="font-weight: 400; font-size: 0.75rem; text-transform: none; letter-spacing: 0;">Free*</span></th>
-                        <th>Gridwise<br><span style="font-weight: 400; font-size: 0.75rem; text-transform: none; letter-spacing: 0;">$10/mo</span></th>
+                        <th class="highlight-col">GigLedger<span class="price">$8.99/mo</span></th>
+                        <th>Everlance<span class="price">$9/mo</span></th>
+                        <th>MileIQ<span class="price">$14/mo</span></th>
+                        <th>Stride<span class="price">Free*</span></th>
+                        <th>Gridwise<span class="price">$10/mo</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -2060,39 +885,15 @@
     </div>
 </section>
 
-<!-- Trust Bar -->
-<div class="trust-bar">
-    <div class="trust-items">
-        <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Your data stays on your device and in your own iCloud — never on our servers
-        </div>
-        <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            No ads, no tracking, no data selling
-        </div>
-        <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            iCloud backup and sync on iPhone and iPad
-        </div>
-        <div class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            14-day free trial — then $8.99/mo or $69.99/yr
-        </div>
-    </div>
-</div>
-
 <!-- FAQ -->
 <section class="faq-section" id="faq">
-    <div class="section-inner">
-        <div class="section-label">FAQ</div>
-        <h2 class="section-title">Common Questions</h2>
-        <p class="section-subtitle">Everything gig workers need to know.</p>
-        <div class="faq-list">
+    <div class="wrap">
+        <h2>Common questions</h2>
+<div class="faq-list">
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     How much does GigLedger cost?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">GigLedger offers a 14-day free trial with full access to every feature. After the trial, choose Monthly ($8.99/mo) or Yearly ($69.99/yr — save 35%). No ads, no data selling, and no hidden fees. All features are included with both plans.</div>
@@ -2101,16 +902,16 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Is GigLedger free?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <div class="faq-answer-inner">No — GigLedger has <strong>no permanently free version</strong>. Every feature is free for 7 days (no card required); after the trial it's $8.99/mo or $69.99/yr. The App Store's "Free" label only means free to <em>download</em>. We'd rather be upfront about that than surprise you on day 8.</div>
+                    <div class="faq-answer-inner">No — GigLedger has <strong>no permanently free version</strong>. Every feature is free for 14 days (no card required); after the trial it's $8.99/mo or $69.99/yr. The App Store's "Free" label only means free to <em>download</em>. We'd rather be upfront about that than surprise you on day 15.</div>
                 </div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Does GigLedger show the best times to drive?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">Yes — the <strong>earnings heatmap</strong> shows your average $/hr by day of week and time block, computed from your own logged shifts, plus Best Shifts, Location Insights, and platform comparison cards. It's not a live city demand map — it's better for taxes and smarter for you: your real history, on your device, showing when <em>you</em> actually earn the most.</div>
@@ -2119,7 +920,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     What gig platforms does GigLedger support?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">GigLedger supports all major gig platforms including DoorDash, Uber, Uber Eats, Lyft, Instacart, Grubhub, Amazon Flex, Spark, and more. You can also add custom platforms for any 1099 contract work.</div>
@@ -2128,7 +929,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     How does mileage tracking work?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">GigLedger offers GPS-based automatic trip tracking that records your route, distance, and calculates your IRS standard mileage deduction at the rate in force on each trip's date. The IRS raised the 2026 rate mid-year (Announcement 2026-11): <strong>$0.725/mile from January 1 to June 30</strong> and <strong>$0.76/mile from July 1 onward</strong> &mdash; GigLedger applies the correct rate to every trip automatically, so your Schedule C stays accurate through the change. It uses GPS jitter filtering to eliminate phantom distance from parking lots, signal-loss recovery to keep tracking through tunnels and garages, and automatically splits commute miles from delivery miles. It detects delivery stops, splits multi-stop trips, works in the background, and survives app kills. You can also log trips manually.</div>
@@ -2137,7 +938,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Is my financial data safe?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">Your data is stored on your device. On iPhone and iPad it is also backed up to your own private iCloud account, so it syncs between your Apple devices and comes back if you replace your phone. We never see it. On Android, data is stored on the device and can be saved with your phone's own backup in your personal Google account. Nothing is sent to our servers. There is no tracking, no ads, and your data is never sold or shared &mdash; only anonymous usage statistics, which you can switch off.</div>
@@ -2146,7 +947,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Why did I see a note asking for a rating?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">After about two weeks of use as a subscriber, the Dashboard may show a short note from the developer asking for a rating on the App Store or Google Play. Tap Rate GigLedger to open the store page, or dismiss it to close it for good. If you tap Rate GigLedger, the note may show once more about a month later, and never after that. It goes away by itself after a week, it never asks for a particular rating, and nothing is offered in return.</div>
@@ -2155,7 +956,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     How do I know my data is backed up?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">On iPhone and iPad, open Settings and look at iCloud Backup under Data. &rsquo;On&rsquo; means your trips, pay, expenses and tax records are saved to your own iCloud account, so they come back if you replace your phone or reinstall the app. &rsquo;Not backed up&rsquo; tells you why, usually that iCloud storage is full or the device is not signed in to iCloud. Deleting something removes it from all your devices.</div>
@@ -2164,7 +965,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Can I track drives on my iPad?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">Tracking works best on your iPhone: it is the device in the car, and it has GPS. Most iPads have no GPS and are offline on the road. Install GigLedger on your iPhone to track your drives. When both devices are signed in to the same iCloud account, your trips, pay and tax numbers show up on your iPad too, where the bigger screen is good for looking things over.</div>
@@ -2173,7 +974,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Can GigLedger help me file my taxes?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">GigLedger generates a Schedule C preview PDF organized by IRS line items that you can share with your tax preparer. It calculates estimated self-employment tax, federal, state, and local taxes in real time, and reminds you of quarterly payment deadlines.</div>
@@ -2182,7 +983,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     How much should I set aside for taxes?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">Most gig workers should set aside 25-30% of their gross earnings for taxes. This covers self-employment tax (15.3%), federal income tax, and state/local taxes. GigLedger calculates your exact set-aside amount after every dash based on your actual tax situation.</div>
@@ -2191,7 +992,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Does GigLedger work with multiple gig platforms?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">Yes. GigLedger supports DoorDash, Uber, Uber Eats, Lyft, Instacart, Grubhub, Amazon Flex, Spark, and any other 1099 gig platform. All earnings are combined for your tax calculations and Schedule C, and you can filter by platform anytime.</div>
@@ -2200,7 +1001,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     What are quarterly estimated tax payments?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">If you expect to owe more than $1,000 in taxes for the year, the IRS requires you to make quarterly estimated payments (due in April, June, September, and January). GigLedger tracks your quarterly liability and sends reminders before each deadline so you never miss a payment.</div>
@@ -2209,7 +1010,7 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Can I import my DoorDash earnings from a screenshot?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
                     <div class="faq-answer-inner">Yes. Just screenshot your DoorDash earnings summary screen and import it into GigLedger. The built-in OCR automatically extracts your base pay, tips, number of deliveries, and active time. You can import multiple screenshots per day and merge them into one daily entry.</div>
@@ -2218,19 +1019,19 @@
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Can I switch from MileIQ, Everlance, or Stride without losing my miles?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <div class="faq-answer-inner">Yes. Export your trips from your current app as a CSV &mdash; or use any spreadsheet with a date column and a miles column &mdash; and import it from the Dashboard or the Mileage tab. GigLedger previews every trip before saving, values each one at the IRS rate for its own date (2026 has two), keeps personal trips out of your deduction, and skips anything already in the app so nothing counts twice. Picked the wrong file? <strong>Undo</strong> removes exactly what that import added. <a href="/blog-switch-from-mileiq-stride-everlance.html" style="color: #4ecdc4;">Step-by-step export instructions for each app &rarr;</a></div>
+                    <div class="faq-answer-inner">Yes. Export your trips from your current app as a CSV &mdash; or use any spreadsheet with a date column and a miles column &mdash; and import it from the Dashboard or the Mileage tab. GigLedger previews every trip before saving, values each one at the IRS rate for its own date (2026 has two), keeps personal trips out of your deduction, and skips anything already in the app so nothing counts twice. Picked the wrong file? <strong>Undo</strong> removes exactly what that import added. <a href="/blog-switch-from-mileiq-stride-everlance.html">Step-by-step export instructions for each app &rarr;</a></div>
                 </div>
             </div>
             <div class="faq-item">
                 <button class="faq-question" onclick="toggleFaq(this)">
                     Is GigLedger available on Android?
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                 </button>
                 <div class="faq-answer">
-                    <div class="faq-answer-inner">Yes — GigLedger is <strong>live on Google Play</strong>. <a href="https://play.google.com/store/apps/details?id=com.gigledger.android&referrer=utm_source%3Dgigledger.org%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" style="color: #3ddc84;">Install it for Android</a> — same core features as iOS: earnings tracking, GPS mileage, receipt scanning, tax calculations, home-screen widgets and a Wear OS tile. iPhone-only for now: Siri, Lock Screen widgets and Live Activities, and iCloud sync. Have an iPhone? <a href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" target="_blank" style="color: #4ecdc4;">Download GigLedger for iOS</a>.</div>
+                    <div class="faq-answer-inner">Yes — GigLedger is <strong>live on Google Play</strong>. <a href="https://play.google.com/store/apps/details?id=com.gigledger.android&referrer=utm_source%3Dgigledger.org%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener">Install it for Android</a> — same core features as iOS: earnings tracking, GPS mileage, receipt scanning, tax calculations, home-screen widgets and a Wear OS tile. iPhone-only for now: Siri, Lock Screen widgets and Live Activities, and iCloud sync. Have an iPhone? <a href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" target="_blank">Download GigLedger for iOS</a>.</div>
                 </div>
             </div>
         </div>
@@ -2238,60 +1039,56 @@
 </section>
 
 <!-- Guides -->
-<section class="why-section" id="guides">
-    <div class="section-inner">
-        <div class="section-label">Tax Guides</div>
-        <h2 class="section-title">Free guides for gig workers.</h2>
-        <p class="section-subtitle">Everything you need to know about taxes, mileage, and deductions as an independent contractor.</p>
-        <a href="/blog-doordash-tax-deductions.html" class="guide-featured fade-up">
-            <span class="guide-featured-pill">Most read</span>
-            <span>
-                <h3>DoorDash Tax Deductions 2026</h3>
-                <p>Every deduction DoorDash drivers can claim &mdash; mileage, phone, car expenses, hot bags, health insurance, and more. With real examples.</p>
-            </span>
-            <span class="guide-featured-arrow">See every deduction &rarr;</span>
+<section class="guides" id="guides">
+    <div class="wrap">
+        <h2>Free tax guides for gig workers.</h2>
+        <p class="lede">Taxes, mileage and deductions for independent contractors, in plain English.</p>
+        <a href="/blog-doordash-tax-deductions.html" class="guide-featured">
+            <h3>DoorDash Tax Deductions 2026</h3>
+            <p>Every deduction DoorDash drivers can claim: mileage, phone, car expenses, hot bags, health insurance and more, with real examples.</p>
+            <span class="go">See every deduction</span>
         </a>
-        <div class="why-grid">
-            <a href="/blog-switch-from-mileiq-stride-everlance.html" class="why-card fade-up" style="text-decoration: none; color: inherit;">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </div>
-                <h3>Switching From MileIQ, Stride, or Everlance</h3>
-                <p>How to export your log from each app, what to check before you import, and why a mid-year switch doesn&rsquo;t have to cost you a single deductible mile.</p>
-            </a>
-            <a href="/blog-2026-mileage-rate-increase.html" class="why-card fade-up" style="text-decoration: none; color: inherit;">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                </div>
-                <h3>2026 Mileage Rate: 76&cent; Mid-Year</h3>
-                <p>Announcement 2026-11 splits 2026 into two rate periods. What changed July 1, what it&rsquo;s worth, and how to keep your log audit-ready.</p>
-            </a>
-            <a href="/blog-mileage-tracking-gig-workers.html" class="why-card fade-up" style="text-decoration: none; color: inherit;">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <h3>How to Track Mileage (IRS-Compliant)</h3>
-                <p>What miles count, IRS log requirements, standard vs. actual expenses, and how GPS auto-tracking works. Save roughly $280 per 1,000 miles.</p>
-            </a>
-            <a href="/blog-self-employment-tax-guide.html" class="why-card fade-up" style="text-decoration: none; color: inherit;">
-                <div class="why-icon">
-                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-                </div>
-                <h3>1099 Self-Employment Tax Guide</h3>
-                <p>How the 15.3% SE tax works, quarterly payments, Schedule C explained, and real examples of how much gig workers actually owe.</p>
-            </a>
-        </div>
+        <ul class="guide-list">
+            <li><a href="/blog-q3-estimated-taxes-2026.html"><h3>Estimated Taxes: A Gig Driver&rsquo;s Checklist</h3><p>Who has to pay quarterly, how much to send, what to do if you skipped a quarter, and how your mileage log shrinks the check.</p></a></li>
+            <li><a href="/blog-switch-from-mileiq-stride-everlance.html"><h3>Switching From MileIQ, Stride or Everlance</h3><p>How to export your log from each app, what to check before you import, and why a mid-year switch doesn&rsquo;t have to cost a single deductible mile.</p></a></li>
+            <li><a href="/blog-2026-mileage-rate-increase.html"><h3>2026 Mileage Rate: 76&cent; Mid-Year</h3><p>Announcement 2026-11 splits 2026 into two rate periods. What changed July 1, what it&rsquo;s worth, and how to keep your log audit-ready.</p></a></li>
+            <li><a href="/blog-mileage-tracking-gig-workers.html"><h3>How to Track Mileage (IRS-Compliant)</h3><p>What miles count, IRS log rules, standard vs. actual expenses, and how GPS auto-tracking works. Save roughly $280 per 1,000 miles.</p></a></li>
+            <li><a href="/blog-self-employment-tax-guide.html"><h3>1099 Self-Employment Tax Guide</h3><p>How the 15.3% SE tax works, quarterly payments, Schedule C explained, and real examples of what gig workers owe.</p></a></li>
+        </ul>
     </div>
 </section>
 
-<!-- More Apps -->
-<section class="why-section">
-    <div class="section-inner" style="text-align: center;">
-        <div class="section-label">More Apps</div>
-        <h2 class="section-title">More from the Developer</h2>
-        <p class="section-subtitle" style="margin: 0.75rem auto 0;">Check out our other apps built with the same focus on privacy, quality, and real utility.</p>
-        <div class="why-grid">
-            <article class="app-card fade-up" style="--card-accent: #4ade80;">
+<!-- More apps -->
+<section class="more-apps">
+    <div class="wrap">
+        <h2>More from the developer</h2>
+        <p class="lede">Other apps built with the same care for privacy and real usefulness.</p>
+        <div class="apps-grid">
+<article class="app-card" style="--card-accent: #f5b942;">
+    <div class="app-card-icon" style="background: linear-gradient(135deg, #b45309, #f5b942);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><path d="M12 2v2"/><path d="M8 7h8l1 3v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8z"/><path d="M12 11c1.2 1.3 1.2 3.2 0 4.5-1.2-1.3-1.2-3.2 0-4.5z"/></svg>
+    </div>
+    <h3>Wren's Lantern</h3>
+    <div class="app-card-tagline">A dungeon game about keeping the light on</div>
+    <p>Wren is a small knight with a big lantern. Dodge, burst and glow through eight worlds of monsters and bosses. One price, no ads, no in-app purchases, and it plays offline.</p>
+    <div class="app-card-actions">
+        <a class="app-store-link" href="https://apps.apple.com/us/app/wrens-lantern/id6837796903" target="_blank" rel="noopener">View on App Store</a>
+        <a class="app-site-link" href="/wrens-lantern/">Wren's Lantern site</a>
+    </div>
+</article>
+<article class="app-card" style="--card-accent: #4fd18f;">
+    <div class="app-card-icon" style="background: linear-gradient(135deg, #0b6b3d, #2fbf74);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.5L20 8H6"/></svg>
+    </div>
+    <h3>AisleLedger</h3>
+    <div class="app-card-tagline">Know your total before the register</div>
+    <p>Scan as you shop and AisleLedger adds up your cart with your state's sales tax, so the total at checkout is the one you expected. Coming soon to iPhone and Android, with test versions open now.</p>
+    <div class="app-card-actions">
+        <a class="app-site-link" href="https://aisleledger.netlify.app/" target="_blank" rel="noopener">AisleLedger site</a>
+        <a class="app-site-link" href="https://aisleledger.netlify.app/#try" target="_blank" rel="noopener">Try the test version</a>
+    </div>
+</article>
+<article class="app-card" style="--card-accent: #4ade80;">
                 <div class="app-card-icon" style="background: linear-gradient(135deg, #166534, #4ade80);">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
                 </div>
@@ -2303,10 +1100,10 @@
                         View on App Store
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
                     </a>
-                    <a class="app-site-link" href="https://boonpoint.netlify.app/" target="_blank" rel="noopener">boonpoint site &rarr;</a>
+                    <a class="app-site-link" href="https://boonpoint.netlify.app/" target="_blank" rel="noopener">boonpoint site</a>
                 </div>
             </article>
-            <article class="app-card fade-up" style="--card-accent: #a78bfa;">
+<article class="app-card" style="--card-accent: #a78bfa;">
                 <div class="app-card-icon" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                 </div>
@@ -2320,7 +1117,7 @@
                     </a>
                 </div>
             </article>
-            <article class="app-card fade-up" style="--card-accent: #3b82f6;">
+<article class="app-card" style="--card-accent: #3b82f6;">
                 <div class="app-card-icon" style="background: linear-gradient(135deg, #1e3a5f, #3b82f6);">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                 </div>
@@ -2334,7 +1131,7 @@
                     </a>
                 </div>
             </article>
-            <article class="app-card fade-up" style="--card-accent: #14b8a6;">
+<article class="app-card" style="--card-accent: #14b8a6;">
                 <div class="app-card-icon" style="background: linear-gradient(135deg, #0D7377, #14b8a6);">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
                 </div>
@@ -2346,10 +1143,10 @@
                         View on App Store
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
                     </a>
-                    <a class="app-site-link" href="https://wander-link.com/" target="_blank" rel="noopener">wander-link.com →</a>
+                    <a class="app-site-link" href="https://wander-link.com/" target="_blank" rel="noopener">wander-link.com</a>
                 </div>
             </article>
-            <article class="app-card fade-up" style="--card-accent: #f6a878;">
+<article class="app-card" style="--card-accent: #f6a878;">
                 <div class="app-card-icon" style="background: linear-gradient(135deg, #ff7a45, #f6a878);">
                     <svg viewBox="0 0 24 24" fill="#fff"><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/><circle cx="5" cy="11" r="2"/><circle cx="19" cy="11" r="2"/><ellipse cx="12" cy="16" rx="4.5" ry="5"/></svg>
                 </div>
@@ -2361,10 +1158,10 @@
                         View on App Store
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
                     </a>
-                    <a class="app-site-link" href="https://alexandra767.github.io/drydog-site/" target="_blank" rel="noopener">drydog site →</a>
+                    <a class="app-site-link" href="https://alexandra767.github.io/drydog-site/" target="_blank" rel="noopener">drydog site</a>
                 </div>
             </article>
-            <article class="app-card fade-up" style="--card-accent: #f472b6;">
+<article class="app-card" style="--card-accent: #f472b6;">
                 <div class="app-card-icon" style="background: linear-gradient(135deg, #db2777, #f472b6);">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-7 11-7 11"/><path d="M9 12l2 2 4-4"/></svg>
                 </div>
@@ -2382,34 +1179,27 @@
     </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section" id="download">
-    <h2>Ready to keep more<br>of what you earn?</h2>
-    <p>GigLedger is available now on the App Store. Track your earnings, mileage, and deductions — start saving on taxes today.</p>
-    <div class="hero-ctas" style="justify-content: center; margin-top: 1.5rem;">
-        <a href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" class="btn-primary" target="_blank">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-            Download on App Store
-        </a>
-    </div>
-    <p class="waitlist-privacy" style="margin-top: 1rem;">Free 14-day trial — iPhone, iPad, and Apple Watch</p>
-
-    <!-- Android (live on Google Play) -->
-    <div id="android-beta" style="margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.12); max-width: 560px; margin-left: auto; margin-right: auto;">
-        <div style="display: inline-block; background: rgba(61, 220, 132, 0.15); color: #3ddc84; padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1rem; letter-spacing: 0.04em;">ANDROID — NOW LIVE ON GOOGLE PLAY</div>
-        <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Get GigLedger for Android</h3>
-        <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Same core features as iOS — earnings tracking, GPS mileage, receipt scanning, tax estimates, Schedule C preview. Free 14-day trial. (Siri, Lock Screen widgets and iCloud sync are iPhone-only for now.)</p>
-        <div style="display: flex; flex-direction: column; gap: 0.75rem; max-width: 380px; margin: 0 auto;">
-            <a href="https://play.google.com/store/apps/details?id=com.gigledger.android&referrer=utm_source%3Dgigledger.org%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener" class="btn-primary" style="background: #3ddc84; color: #0a0e1a; justify-content: center; font-weight: 700;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.5rem;"><path d="M17.523 2.226l1.392-2.092a.404.404 0 00-.14-.554.408.408 0 00-.559.137L16.8 1.837a7.027 7.027 0 00-4.8-1.754 7.027 7.027 0 00-4.8 1.754L5.784-.283a.408.408 0 00-.559-.137.404.404 0 00-.14.554l1.392 2.092C3.517 3.862 1.5 6.814 1.5 10.2h21c0-3.386-2.017-6.338-4.977-7.974zM7.5 7.8a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8zM1.5 11.4v7.8a1.2 1.2 0 002.4 0v-7.8H1.5zm2.4 0v9a1.8 1.8 0 001.8 1.8h1.2v2.4a1.2 1.2 0 002.4 0v-2.4h2.4v2.4a1.2 1.2 0 002.4 0v-2.4h1.2a1.8 1.8 0 001.8-1.8v-9H3.9zm16.2 0v7.8a1.2 1.2 0 002.4 0v-7.8h-2.4z"/></svg>
-                Get it on Google Play
-            </a>
+<!-- Final call -->
+<section class="final" id="download">
+    <div class="wrap">
+        <div class="sign">
+            <h2>Ready to keep more of what you earn?</h2>
+            <p>Track your earnings, miles and deductions, and start saving on taxes today.</p>
+            <div class="stores">
+                <a class="store" href="https://apps.apple.com/us/app/gigledger-gig-tax-tracker/id6759967979" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+                <a class="store" href="https://play.google.com/store/apps/details?id=com.gigledger.android&amp;referrer=utm_source%3Dgigledger.org%26utm_medium%3Dwebsite%26utm_campaign%3Dsite" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 2.226l1.392-2.092a.404.404 0 00-.14-.554.408.408 0 00-.559.137L16.8 1.837a7.027 7.027 0 00-4.8-1.754 7.027 7.027 0 00-4.8 1.754L5.784-.283a.408.408 0 00-.559-.137.404.404 0 00-.14.554l1.392 2.092C3.517 3.862 1.5 6.814 1.5 10.2h21c0-3.386-2.017-6.338-4.977-7.974zM7.5 7.8a.9.9 0 110-1.8.9.9 0 010 1.8zm9 0a.9.9 0 110-1.8.9.9 0 010 1.8zM1.5 11.4v7.8a1.2 1.2 0 002.4 0v-7.8H1.5zm2.4 0v9a1.8 1.8 0 001.8 1.8h1.2v2.4a1.2 1.2 0 002.4 0v-2.4h2.4v2.4a1.2 1.2 0 002.4 0v-2.4h1.2a1.8 1.8 0 001.8-1.8v-9H3.9zm16.2 0v7.8a1.2 1.2 0 002.4 0v-7.8h-2.4z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+            </div>
+            <p class="trial-note">Free 14-day trial on iPhone, iPad, Apple Watch and Android.</p>
         </div>
-        <p class="waitlist-privacy" style="margin-top: 1.25rem; font-size: 0.825rem;">Questions or feedback? Email <a href="mailto:gigledger.help@gmail.com" style="color: #4ecdc4;">gigledger.help@gmail.com</a></p>
+        <div class="android" id="android-beta">
+            <h3>GigLedger for Android</h3>
+            <p>Live on Google Play with the same core features: earnings tracking, GPS mileage, receipt scanning, tax estimates and the Schedule C preview, plus home-screen widgets and a Wear OS tile. Siri, Lock Screen widgets and iCloud sync are iPhone-only for now.</p>
+            <p style="margin-top: 14px;">Questions or feedback? Email <a href="mailto:gigledger.help@gmail.com">gigledger.help@gmail.com</a>.</p>
+        </div>
     </div>
 </section>
+</main>
 
-<!-- Footer -->
 <footer>
     <div class="footer-inner">
         <div class="footer-grid">
@@ -2446,6 +1236,7 @@
                 <h4>More Apps</h4>
                 <ul>
                     <li><a href="/wrens-lantern/">Wren's Lantern (game)</a></li>
+                    <li><a href="https://aisleledger.netlify.app/" target="_blank" rel="noopener">AisleLedger</a></li>
                     <li><a href="https://apps.apple.com/app/id6773621914" target="_blank" rel="noopener">Boonpoint</a></li>
                     <li><a href="https://apps.apple.com/us/app/echomind-journal/id6759583968" target="_blank" rel="noopener">EchoMind Journal</a></li>
                     <li><a href="https://apps.apple.com/us/app/contractlens/id6759786784" target="_blank" rel="noopener">ContractLens</a></li>
@@ -2467,72 +1258,61 @@
 </footer>
 
 <script>
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Sticky nav
-    window.addEventListener('scroll', () => {
-        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Nav border once the page scrolls
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+// Mobile menu
+function toggleMenu(btn) {
+    const open = navbar.classList.toggle('menu-open');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => {
+    navbar.classList.remove('menu-open');
+    document.querySelector('.mobile-toggle').setAttribute('aria-expanded', 'false');
+}));
+// Promo code
+function copyPromo(btn) {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText('GIGSAVE20').then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = 'Copy code', 1600);
     });
-
-    // Mobile menu
-    function toggleMenu(btn) {
-        const nav = document.getElementById('navbar');
-        const open = nav.classList.toggle('menu-open');
-        btn.setAttribute('aria-expanded', open);
-        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    }
-
-    // Fade-in on scroll
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-
-    // FAQ accordion
-    function toggleFaq(btn) {
-        const item = btn.parentElement;
-        const wasActive = item.classList.contains('active');
-        document.querySelectorAll('.faq-item.active').forEach(el => el.classList.remove('active'));
-        if (!wasActive) item.classList.add('active');
-    }
-
-    // Ledger receipt count-up
-    if (!reducedMotion) {
-        const fmt = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        document.querySelectorAll('.ledger-amount[data-count]').forEach(el => {
-            const target = parseFloat(el.dataset.count);
-            const start = performance.now();
-            const dur = 1400;
-            const tick = now => {
-                const t = Math.min((now - start) / dur, 1);
-                const eased = 1 - Math.pow(1 - t, 3);
-                el.textContent = fmt(target * eased);
-                if (t < 1) requestAnimationFrame(tick);
-            };
-            requestAnimationFrame(tick);
-        });
-    }
-
-    // Hero screenshot rotation (curated)
-    if (!reducedMotion) {
-        const heroScreenshots = ['images/dashboard-new.png', 'images/mileage-new.png', 'images/tax-center-new.png', 'images/schedule-c.png'];
-        let heroIndex = 0;
-        setInterval(() => {
-            heroIndex = (heroIndex + 1) % heroScreenshots.length;
-            const img = document.getElementById('hero-screenshot');
-            img.style.opacity = '0';
-            setTimeout(() => {
-                img.src = heroScreenshots[heroIndex];
-                img.style.opacity = '1';
-            }, 300);
-        }, 5000);
-    }
+}
+// FAQ accordion
+function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item.active').forEach(el => {
+        el.classList.remove('active');
+        el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+    if (!wasActive) { item.classList.add('active'); btn.setAttribute('aria-expanded', 'true'); }
+}
+document.querySelectorAll('.faq-question').forEach(b => b.setAttribute('aria-expanded', 'false'));
+// Gallery arrows
+function slideGallery(dir) {
+    const track = document.getElementById('gallery-track');
+    const step = (track.querySelector('figure')?.offsetWidth || 240) + 22;
+    track.scrollBy({ left: dir * step * 2, behavior: reducedMotion ? 'auto' : 'smooth' });
+}
+// The one moment of motion: the sign's numbers count up once
+if (!reducedMotion) {
+    const fmt = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.querySelectorAll('.sign .amt[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const start = performance.now();
+        const dur = 1400;
+        const tick = now => {
+            const t = Math.min((now - start) / dur, 1);
+            el.textContent = fmt(target * (1 - Math.pow(1 - t, 3)));
+            if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    });
+}
 </script>
-
 <!-- Cloudflare Web Analytics: counts visits, no cookies. The owner's own browsers are skipped. -->
 <script>
 (function(){
