@@ -480,8 +480,7 @@
         @media (min-width: 640px) { .apps-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 1000px) { .apps-grid { grid-template-columns: repeat(3, 1fr); } }
         .app-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-content: start; }
-        .app-card-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; grid-row: span 2; }
-        .app-card-icon svg { width: 26px; height: 26px; color: #fff; stroke: #fff; }
+        .app-card-icon { width: 48px; height: 48px; border-radius: 12px; grid-row: span 2; display: block; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
         .app-card h3 { font-size: 1.08rem; align-self: end; }
         .app-card-tagline { font-size: 0.86rem; font-weight: 700; color: var(--muted) !important; }
         .app-card p { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; margin-top: 12px; }
@@ -1066,9 +1065,7 @@
         <p class="lede">Other apps built with the same care for privacy and real usefulness.</p>
         <div class="apps-grid">
 <article class="app-card" style="--card-accent: #f5b942;">
-    <div class="app-card-icon" style="background: linear-gradient(135deg, #b45309, #f5b942);">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><path d="M12 2v2"/><path d="M8 7h8l1 3v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8z"/><path d="M12 11c1.2 1.3 1.2 3.2 0 4.5-1.2-1.3-1.2-3.2 0-4.5z"/></svg>
-    </div>
+    <img class="app-card-icon" src="images/apps/wrens-lantern.webp" width="48" height="48" alt="Wren's Lantern app icon" loading="lazy">
     <h3>Wren's Lantern</h3>
     <div class="app-card-tagline">A dungeon game about keeping the light on</div>
     <p>Wren is a small knight with a big lantern. Dodge, burst and glow through eight worlds of monsters and bosses. One price, no ads, no in-app purchases, and it plays offline.</p>
@@ -1078,9 +1075,7 @@
     </div>
 </article>
 <article class="app-card" style="--card-accent: #4fd18f;">
-    <div class="app-card-icon" style="background: linear-gradient(135deg, #0b6b3d, #2fbf74);">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.4a2 2 0 0 0 2-1.5L20 8H6"/></svg>
-    </div>
+    <img class="app-card-icon" src="images/apps/aisleledger.webp" width="48" height="48" alt="AisleLedger app icon" loading="lazy">
     <h3>AisleLedger</h3>
     <div class="app-card-tagline">Know your total before the register</div>
     <p>Scan as you shop and AisleLedger adds up your cart with your state's sales tax, so the total at checkout is the one you expected. Coming soon to iPhone and Android, with test versions open now.</p>
@@ -1089,10 +1084,21 @@
         <a class="app-site-link" href="https://aisleledger.netlify.app/#try" target="_blank" rel="noopener">Try the test version</a>
     </div>
 </article>
+<article class="app-card" style="--card-accent: #1d6fd8;">
+    <img class="app-card-icon" src="images/apps/haulledger.webp" width="48" height="48" alt="HaulLedger app icon" loading="lazy">
+    <h3>HaulLedger</h3>
+    <div class="app-card-tagline">Trucker tax tracker for owner-operators</div>
+    <p>Log settlement statements, work out your IFTA quarterly fuel tax, claim per diem, scan receipts, and have your Schedule C ready at tax time. Built for owner-operators and 1099 truck drivers.</p>
+    <div class="app-card-actions">
+        <a class="app-store-link" href="https://apps.apple.com/us/app/haulledger-truck-tax-tracker/id6771089775" target="_blank" rel="noopener">
+            View on App Store
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+        </a>
+        <a class="app-site-link" href="https://alexandra767.github.io/haulledger-site/" target="_blank" rel="noopener">HaulLedger site</a>
+    </div>
+</article>
 <article class="app-card" style="--card-accent: #4ade80;">
-                <div class="app-card-icon" style="background: linear-gradient(135deg, #166534, #4ade80);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-                </div>
+                <img class="app-card-icon" src="images/apps/boonpoint.webp" width="48" height="48" alt="Boonpoint app icon" loading="lazy">
                 <h3>Boonpoint</h3>
                 <div class="app-card-tagline" style="color: #4ade80;">Honest Dispersed Camping</div>
                 <p>Find legal, free camping on public land &mdash; federal legality data, water/dump/propane/gym finder, and verified-stay reviews. No fake five-stars.</p>
@@ -1105,9 +1111,7 @@
                 </div>
             </article>
 <article class="app-card" style="--card-accent: #a78bfa;">
-                <div class="app-card-icon" style="background: linear-gradient(135deg, #7c3aed, #a78bfa);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                </div>
+                <img class="app-card-icon" src="images/apps/echomind.webp" width="48" height="48" alt="EchoMind Journal app icon" loading="lazy">
                 <h3>EchoMind Journal</h3>
                 <div class="app-card-tagline" style="color: #a78bfa;">Voice Journal &middot; Mood Tracker</div>
                 <p>Speak your thoughts, see your patterns. On-device voice journaling with mood insights, weekly charts, and Apple Watch support.</p>
@@ -1119,9 +1123,7 @@
                 </div>
             </article>
 <article class="app-card" style="--card-accent: #3b82f6;">
-                <div class="app-card-icon" style="background: linear-gradient(135deg, #1e3a5f, #3b82f6);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-                </div>
+                <img class="app-card-icon" src="images/apps/contractlens.webp" width="48" height="48" alt="ContractLens app icon" loading="lazy">
                 <h3>ContractLens</h3>
                 <div class="app-card-tagline" style="color: #3b82f6;">AI Contract Analyzer</div>
                 <p>Scan or import any contract and get instant risk scoring, clause-by-clause analysis, and plain-English explanations. 100% on-device.</p>
@@ -1133,9 +1135,7 @@
                 </div>
             </article>
 <article class="app-card" style="--card-accent: #14b8a6;">
-                <div class="app-card-icon" style="background: linear-gradient(135deg, #0D7377, #14b8a6);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                </div>
+                <img class="app-card-icon" src="images/apps/wanderlink.webp" width="48" height="48" alt="WanderLink app icon" loading="lazy">
                 <h3>WanderLink</h3>
                 <div class="app-card-tagline" style="color: var(--teal-light);">Smart Travel Planner</div>
                 <p>AI-powered trip planning with group chat, budget tracking, event booking, currency converter, and Apple Watch companion.</p>
@@ -1148,9 +1148,7 @@
                 </div>
             </article>
 <article class="app-card" style="--card-accent: #f6a878;">
-                <div class="app-card-icon" style="background: linear-gradient(135deg, #ff7a45, #f6a878);">
-                    <svg viewBox="0 0 24 24" fill="#fff"><circle cx="8" cy="6" r="2"/><circle cx="16" cy="6" r="2"/><circle cx="5" cy="11" r="2"/><circle cx="19" cy="11" r="2"/><ellipse cx="12" cy="16" rx="4.5" ry="5"/></svg>
-                </div>
+                <img class="app-card-icon" src="images/apps/drydog.webp" width="48" height="48" alt="DryDog app icon" loading="lazy">
                 <h3>DryDog</h3>
                 <div class="app-card-tagline" style="color: #f6a878;">Sober Streak Tamagotchi</div>
                 <p>A Tamagotchi for whatever you're quitting — alcohol, nicotine, cannabis, sugar, or your own goal. Your pup grows the longer you stick with it.</p>
@@ -1163,9 +1161,7 @@
                 </div>
             </article>
 <article class="app-card" style="--card-accent: #f472b6;">
-                <div class="app-card-icon" style="background: linear-gradient(135deg, #db2777, #f472b6);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.5-7 11-7 11"/><path d="M9 12l2 2 4-4"/></svg>
-                </div>
+                <img class="app-card-icon" src="images/apps/lipbeacon.webp" width="48" height="48" alt="LipBeacon app icon" loading="lazy">
                 <h3>LipBeacon</h3>
                 <div class="app-card-tagline" style="color: #f472b6;">Cold Sore Coach</div>
                 <p>Discreet HSV-1 outbreak tracker with stage detection, trigger insights, and treatment reminders. 100% on-device, iPhone-only.</p>
@@ -1238,6 +1234,7 @@
                 <ul>
                     <li><a href="/wrens-lantern/">Wren's Lantern (game)</a></li>
                     <li><a href="https://aisleledger.netlify.app/" target="_blank" rel="noopener">AisleLedger</a></li>
+                    <li><a href="https://apps.apple.com/us/app/haulledger-truck-tax-tracker/id6771089775" target="_blank" rel="noopener">HaulLedger</a></li>
                     <li><a href="https://apps.apple.com/app/id6773621914" target="_blank" rel="noopener">Boonpoint</a></li>
                     <li><a href="https://apps.apple.com/us/app/echomind-journal/id6759583968" target="_blank" rel="noopener">EchoMind Journal</a></li>
                     <li><a href="https://apps.apple.com/us/app/contractlens/id6759786784" target="_blank" rel="noopener">ContractLens</a></li>
